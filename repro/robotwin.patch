@@ -1,0 +1,314 @@
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index ace13e6..3929a67 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -20,6 +20,7 @@ from .camera import Camera
+ 
+ from copy import deepcopy
+ import subprocess
++import time
+ from pathlib import Path
+ import trimesh
+ import imageio
+@@ -61,12 +62,20 @@ class Base_Task(gym.Env):
+         # random.seed(kwags.get('seed', 0))
+ 
+         self.FRAME_IDX = 0
++        self.native_step_count = 0
+         self.task_name = kwags.get("task_name")
+         self.save_dir = kwags.get("save_path", "data")
+         self.ep_num = kwags.get("now_ep_num", 0)
+         self.render_freq = kwags.get("render_freq", 10)
+         self.data_type = kwags.get("data_type", None)
+         self.save_data = kwags.get("save_data", False)
++        self.dagger_enabled = kwags.get("dagger_enabled", False)
++        self.dagger_phase = "policy"
++        self.dagger_events = []
++        self.dagger_trigger_reason = None
++        self.dagger_expert_arm_lock = None
++        self._dagger_locked_arm_position = None
++        self._dagger_locked_gripper_value = None
+         self.dual_arm = kwags.get("dual_arm", True)
+         self.eval_mode = kwags.get("eval_mode", False)
+ 
+@@ -159,6 +168,11 @@ class Base_Task(gym.Env):
+ 
+         self.stage_success_tag = False
+ 
++    def _step_simulation(self):
++        result = self.scene.step()
++        self.native_step_count += 1
++        return result
++
+     def check_stable(self):
+         actors_list, actors_pose_list = [], []
+         for actor in self.scene.get_all_actors():
+@@ -172,7 +186,7 @@ class Base_Task(gym.Env):
+         def check(times):
+             nonlocal self, is_stable, actors_list, actors_pose_list
+             for _ in range(times):
+-                self.scene.step()
++                self._step_simulation()
+                 for idx, actor in enumerate(actors_list):
+                     actors_pose_list[idx].append(actor.get_pose())
+ 
+@@ -186,7 +200,7 @@ class Base_Task(gym.Env):
+ 
+         is_stable = True
+         for _ in range(2000):
+-            self.scene.step()
++            self._step_simulation()
+         for idx, actor in enumerate(actors_list):
+             actors_pose_list.append([actor.get_pose()])
+         check(500)
+@@ -412,7 +426,7 @@ class Base_Task(gym.Env):
+             **kwags,
+         )
+         self.cameras.load_camera(self.scene)
+-        self.scene.step()  # run a physical step
++        self._step_simulation()  # run a physical step
+         self.scene.update_render()  # sync pose from SAPIEN to renderer
+ 
+     # =========================================================== Sapien ===========================================================
+@@ -522,9 +536,83 @@ class Base_Task(gym.Env):
+                         os.remove(directory + file)
+ 
+         pkl_dic = self.get_obs()
++        if self.dagger_enabled:
++            pkl_dic["dagger"] = {
++                "timestamp_unix_ns": np.int64(time.time_ns()),
++                "phase": self.dagger_phase,
++            }
+         save_pkl(self.folder_path["cache"] + f"{self.FRAME_IDX}.pkl", pkl_dic)  # use cache
+         self.FRAME_IDX += 1
+ 
++    def record_dagger_frame(self, phase):
++        if not self.dagger_enabled:
++            return
++        self.dagger_phase = phase
++        self._take_picture()
++
++    def record_dagger_event(self, name, details=None):
++        if not self.dagger_enabled:
++            return
++        self.dagger_events.append(
++            {
++                "frame_index": max(self.FRAME_IDX - 1, 0),
++                "timestamp_unix_ns": time.time_ns(),
++                "name": str(name),
++                "details": details or {},
++            }
++        )
++
++    def dagger_settle_handoff(self, steps=20):
++        if not self.dagger_enabled:
++            return
++        self.dagger_phase = "handoff"
++        self.dagger_settle_current_pose(steps)
++
++    def dagger_settle_current_pose(self, steps=20):
++        left_position = np.asarray(self.robot.get_left_arm_real_jointState()[:-1])
++        right_position = np.asarray(self.robot.get_right_arm_real_jointState()[:-1])
++        left_velocity = np.zeros_like(left_position)
++        right_velocity = np.zeros_like(right_position)
++        left_gripper = self.robot.get_left_gripper_val()
++        right_gripper = self.robot.get_right_gripper_val()
++        for _ in range(max(0, int(steps))):
++            self.robot.set_arm_joints(left_position, left_velocity, "left")
++            self.robot.set_arm_joints(right_position, right_velocity, "right")
++            self.robot.set_gripper(left_gripper, "left", gripper_eps=0)
++            self.robot.set_gripper(right_gripper, "right", gripper_eps=0)
++            self._step_simulation()
++
++    def dagger_lock_expert_arm(self, arm_tag):
++        if arm_tag not in {"left", "right"}:
++            raise ValueError(f"Invalid DAgger expert arm: {arm_tag!r}")
++        self.dagger_expert_arm_lock = arm_tag
++        locked_arm = "right" if arm_tag == "left" else "left"
++        get_state = (
++            self.robot.get_left_arm_real_jointState
++            if locked_arm == "left"
++            else self.robot.get_right_arm_real_jointState
++        )
++        get_gripper = (
++            self.robot.get_left_gripper_val
++            if locked_arm == "left"
++            else self.robot.get_right_gripper_val
++        )
++        self._dagger_locked_arm_position = np.asarray(get_state()[:-1]).copy()
++        self._dagger_locked_gripper_value = float(get_gripper())
++
++    def _check_dagger_early_failure(self):
++        if (
++            not self.dagger_enabled
++            or self.dagger_phase != "policy"
++            or self.dagger_trigger_reason is not None
++        ):
++            return False
++        detector = getattr(self, "dagger_early_failure_signal", None)
++        if detector is None:
++            return False
++        self.dagger_trigger_reason = detector()
++        return self.dagger_trigger_reason is not None
++
+     # Bound applied to a joint whose URDF limit is a placeholder: curobo plans
+     # in unwrapped joint space, so on such a joint any planned value past ±π is
+     # a wrap of a reachable pose, not a distinct pose.
+@@ -621,6 +709,7 @@ class Base_Task(gym.Env):
+             target_video_path,
+             instructions=instructions,
+             frequency=int(self.save_freq or 15),
++            dagger_events=self.dagger_events if self.dagger_enabled else None,
+         )
+ 
+     def remove_data_cache(self):
+@@ -941,7 +1030,7 @@ class Base_Task(gym.Env):
+                 )
+                 now_right_id += 1
+ 
+-            self.scene.step()
++            self._step_simulation()
+             if self.render_freq and i % self.render_freq == 0:
+                 self._update_render()
+                 self.viewer.render()
+@@ -984,6 +1073,18 @@ class Base_Task(gym.Env):
+         actions = [actions_by_arm1, actions_by_arm2]
+         left_actions = get_actions(actions, "left")
+         right_actions = get_actions(actions, "right")
++        if self.dagger_enabled and self.dagger_phase == "expert":
++            locked_out_actions = (
++                right_actions
++                if self.dagger_expert_arm_lock == "left"
++                else left_actions
++                if self.dagger_expert_arm_lock == "right"
++                else []
++            )
++            if locked_out_actions:
++                raise RuntimeError(
++                    "DAgger expert attempted to move the arm locked during takeover."
++                )
+ 
+         max_len = max(len(left_actions), len(right_actions))
+         left_actions += [None] * (max_len - len(left_actions))
+@@ -1488,6 +1589,21 @@ class Base_Task(gym.Env):
+             control_seq["right_arm"],
+             control_seq["right_gripper"],
+         )
++        if self.dagger_enabled and self.dagger_phase == "expert":
++            if self.dagger_expert_arm_lock not in {"left", "right"}:
++                raise RuntimeError("DAgger expert arm lock was not initialized.")
++            if self.dagger_expert_arm_lock == "left" and (
++                right_arm is not None or right_gripper is not None
++            ):
++                raise RuntimeError(
++                    "DAgger expert attempted to control the locked right arm."
++                )
++            if self.dagger_expert_arm_lock == "right" and (
++                left_arm is not None or left_gripper is not None
++            ):
++                raise RuntimeError(
++                    "DAgger expert attempted to control the locked left arm."
++                )
+ 
+         save_freq = self.save_freq if save_freq == -1 else save_freq
+         if save_freq != None:
+@@ -1505,6 +1621,26 @@ class Base_Task(gym.Env):
+             max_control_len = max(max_control_len, right_gripper["num_step"])
+ 
+         for control_idx in range(max_control_len):
++            if (
++                self.dagger_enabled
++                and self.dagger_phase == "expert"
++                and self._dagger_locked_arm_position is not None
++            ):
++                locked_arm = (
++                    "right"
++                    if self.dagger_expert_arm_lock == "left"
++                    else "left"
++                )
++                self.robot.set_arm_joints(
++                    self._dagger_locked_arm_position,
++                    np.zeros_like(self._dagger_locked_arm_position),
++                    locked_arm,
++                )
++                self.robot.set_gripper(
++                    self._dagger_locked_gripper_value,
++                    locked_arm,
++                    gripper_eps=0,
++                )
+ 
+             if (left_arm is not None and control_idx < left_arm["position"].shape[0]):  # control left arm
+                 self.robot.set_arm_joints(
+@@ -1534,7 +1670,7 @@ class Base_Task(gym.Env):
+                     right_gripper["per_step"],
+                 )  # TODO
+ 
+-            self.scene.step()
++            self._step_simulation()
+ 
+             if self.render_freq and control_idx % self.render_freq == 0:
+                 self._update_render()
+@@ -1724,9 +1860,12 @@ class Base_Task(gym.Env):
+ 
+                 now_right_id += 1
+ 
+-            self.scene.step()
++            self._step_simulation()
+             self._update_render()
+-                
++
++            if self._check_dagger_early_failure():
++                break
++
+             if self.check_success():
+                 self.eval_success = True
+                 self.get_obs() # update obs
+diff --git a/envs/robot/planner.py b/envs/robot/planner.py
+index 21ae432..9c2c860 100644
+--- a/envs/robot/planner.py
++++ b/envs/robot/planner.py
+@@ -144,6 +144,9 @@ try:
+ 
+             # output
+             res_result = dict()
++            # Preserve the native reason for recovery diagnostics; callers
++            # continue to use the existing Success/Fail status contract.
++            res_result["planner_status"] = str(result.status)
+             if result.success.item() == False:
+                 res_result["status"] = "Fail"
+                 return res_result
+diff --git a/envs/robot/robot.py b/envs/robot/robot.py
+index 9dfc08f..ecc644a 100644
+--- a/envs/robot/robot.py
++++ b/envs/robot/robot.py
+@@ -301,6 +301,12 @@ class Robot:
+             self.right_proc.start()
+ 
+         if self.need_topp:
++            # Base_Task uses these mplib instances only for TOPP time
++            # parameterization. Passing the live SAPIEN scene constructs a
++            # SapienPlanningWorld, which converts every PhysX collision shape;
++            # that conversion can segfault with the installed SAPIEN/mplib
++            # combination. Keep scene collision planning on the primary
++            # planners above and build these TOPP-only instances from URDF.
+             self.left_mplib_planner = MplibPlanner(
+                 self.left_urdf_path,
+                 self.left_srdf_path,
+@@ -308,7 +314,7 @@ class Robot:
+                 self.left_entity_origion_pose,
+                 self.left_entity,
+                 self.left_planner_type,
+-                scene,
++                scene=None,
+             )
+             self.right_mplib_planner = MplibPlanner(
+                 self.right_urdf_path,
+@@ -317,7 +323,7 @@ class Robot:
+                 self.right_entity_origion_pose,
+                 self.right_entity,
+                 self.right_planner_type,
+-                scene,
++                scene=None,
+             )
+ 
+     def update_world_pcd(self, world_pcd):

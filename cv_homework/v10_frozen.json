@@ -1,0 +1,35 @@
+{
+  "parent_protocol": "b1cc7f0b5dbe1e9c2928682bbdc6444e9d368b05f551ea23e52ee56997cad578",
+  "source": {
+    "v10_credit.py": "5d37aefdd0c4c1f6916ae260a4146b9d13c41d6ad25d59063f4541f9a55bb8cf",
+    "v10_dev.py": "c1d66c641297e3df6d3a8cbaf76c584616ab6778c3d5cd4c0a714603d76b30ed"
+  },
+  "methods": {
+    "V9-no-vision": "NoVision",
+    "V9": "V9",
+    "Code+Diversity": "NoVision_Diversity",
+    "V10-Credit": "V9_Credit",
+    "V10-Confidence": "V9_Confidence",
+    "V10-Full": "V9_Full"
+  },
+  "seeds": {
+    "handover_block": [
+      701,
+      702
+    ],
+    "stack_blocks_two": [
+      703,
+      704
+    ]
+  },
+  "K": 3,
+  "menu": 6,
+  "model": "qwen4-35b-a3b-q4km",
+  "ctx": 131072,
+  "temperature": 0.35,
+  "thinking": false,
+  "server": "llama.cpp cpu-moe, 12 threads, GPU0; local Q4_K_M + Q8_0 projector",
+  "baseline": "same-history actual successful submissions, unexecuted candidates unknown",
+  "primary": "paired physical recovery after shared first failure",
+  "advancement": "Full strictly more recoveries than both V9 arms, no task regression vs either, at least one physical recovery on each task, no lower known Recall@6, complete budget audit"
+}
