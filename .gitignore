@@ -57,3 +57,8 @@
 !cv_homework/eval80/frozen.json
 !cv_homework/v10_frozen.json
 .DS_Store
+
+!evidence/*.csv
+!cv_homework/replay_data/*/*.png
+!cv_homework/replay_data/*/steps.json
+!cv_homework/replay_data/*/execution.json

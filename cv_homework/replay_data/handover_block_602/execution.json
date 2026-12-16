@@ -1,0 +1,65 @@
+{
+  "events": [
+    {
+      "index": 0,
+      "move_returned": true,
+      "before": {
+        "cam_head": "action_000_before_cam_head.png",
+        "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+        "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+      },
+      "after": {
+        "cam_head": "action_000_after_cam_head.png",
+        "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+        "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+      }
+    },
+    {
+      "index": 1,
+      "move_returned": true,
+      "before": {
+        "cam_head": "action_001_before_cam_head.png",
+        "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+        "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+      },
+      "after": {
+        "cam_head": "action_001_after_cam_head.png",
+        "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+        "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+      }
+    },
+    {
+      "index": 2,
+      "move_returned": true,
+      "before": {
+        "cam_head": "action_002_before_cam_head.png",
+        "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+        "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+      },
+      "after": {
+        "cam_head": "action_002_after_cam_head.png",
+        "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+        "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+      }
+    },
+    {
+      "index": 3,
+      "move_returned": true,
+      "before": {
+        "cam_head": "action_003_before_cam_head.png",
+        "cam_left_wrist": "action_003_before_cam_left_wrist.png",
+        "cam_right_wrist": "action_003_before_cam_right_wrist.png"
+      },
+      "after": {
+        "cam_head": "action_003_after_cam_head.png",
+        "cam_left_wrist": "action_003_after_cam_left_wrist.png",
+        "cam_right_wrist": "action_003_after_cam_right_wrist.png"
+      }
+    }
+  ],
+  "failure_category": "task_failure",
+  "exception": {
+    "type": null,
+    "statement_index": null
+  }
+}

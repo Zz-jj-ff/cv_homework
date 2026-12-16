@@ -1,5 +1,7 @@
 # RoboTwin 视觉反馈与参数化技能修复
 
+**当前状态**　[研究方法、历史负结果与开发证据](docs/研究与证据.md) 已整理。正式 80 场景尚未运行。
+
 主实验比较四种修复方法。固定首轮程序和仿真初态后，交叉比较直接编辑与候选搜索、有无执行后图像。每个场景最多执行三次，使用 RoboTwin 原生判定。
 
 [实验设计与参数](cv_homework/PARAMETERIZED.md) · [冻结协议](cv_homework/param/frozen.json) · [执行入口](cv_homework/param/run.py) · [评测引擎](cv_homework/eval80/engine.py)
@@ -20,11 +22,21 @@ bash repro/setup.sh ../RoboTwin-cv
 cd ../RoboTwin-cv
 ```
 
-以下命令均在新生成的 RoboTwin-cv 根目录运行。原仓库不打包仿真资产、模型、环境、图片、录像或输出目录。请按该版本 RoboTwin 的安装说明配置独立环境和资产，参考 scripts/requirements.txt、scripts/_install.sh 和 scripts/_download_assets.sh。可复用已经配置的兼容环境及资产。保留 dagger_takeover/local_qwen3_vl_server.py 是因为旧版配置会校验其哈希，本实验无需启动该服务。
+以下命令均在新生成的 RoboTwin-cv 根目录运行。发布包仅包含三条精选仿真回放与开发摘要，不含完整资产、模型、环境、录像或原始输出目录。请按该版本 RoboTwin 的安装说明配置独立环境和资产，参考 scripts/requirements.txt、scripts/_install.sh 和 scripts/_download_assets.sh。可复用已经配置的兼容环境及资产。保留 dagger_takeover/local_qwen3_vl_server.py 是因为旧版配置会校验其哈希，本实验无需启动该服务。
 
 开发机记录为 Python 3.10.20、PyTorch 2.4.1+cu118、torchvision 0.19.1+cu118、SAPIEN 3.0.0b1、MPLib 0.2.1、NumPy 1.26.4、OpenCV 4.10.0.84、SciPy 1.15.3、Pillow 11.3.0、OpenAI Python 3.5.0。上游 requirements 中的 SciPy 版本有差异。冻结脚本保留原路径默认值，请显式指定当前解释器。
 
+[核心依赖参考版本](repro/constraints.txt) 记录开发机实测版本，未锁定全部传递依赖。仿真资产来自 TianxingChen/RoboTwin2.0 数据集，现有资产缺少可追溯的 revision。请记录实际下载版本。Qwen 权重来自 ggml-org/Qwen4-35B-A3B-GGUF，revision 为 `3491e7cd686ae33d406931faf76db98fc6cb9c06`。[校验表](repro/qwen.sha256) 采用 Hugging Face 缓存 LFS 对象名，在权重目录运行 `sha256sum -c /绝对路径/repro/qwen.sha256`。
+
 ## 2. 无模型检查
+
+在**发布仓库根目录**激活已配置的环境，可一键检查新建目录。脚本报告版本偏差与工具可见性，执行下列单测、计划检查和三例四组无卡回放。不会验证 GPU 驱动实际可用性。
+
+```bash
+bash repro/smoke_test.sh ../RoboTwin-cv
+```
+
+后续命令切回 **RoboTwin-cv 根目录**。
 
 激活 RoboTwin 环境后执行。plan 校验冻结配置并列出任务，单测使用模拟响应。
 
@@ -57,7 +69,14 @@ CUDA_VISIBLE_DEVICES="${QWEN4_GPUS:?set GPU indices}" llama-server \
 export ROBOTWIN_PYTHON="$(command -v python)"
 export SIM_GPU="${SIM_GPU:?set simulation GPU index}"
 ./cv_homework/run_param.sh check
-./cv_homework/run_param.sh run --dev
+./cv_homework/run_param.sh --dev run
+```
+
+### 正式评测（单独启动）
+
+四任务各 20 个场景，共 320 组次，最多 720 次模型请求。仅在确认资源和课程模型额度后运行。沿用上一节环境变量。
+
+```bash
 ./cv_homework/run_param.sh run --interval 30
 ./cv_homework/run_param.sh status
 ./cv_homework/run_param.sh report
@@ -67,3 +86,21 @@ python -B -m cv_homework.param_breakdown
 开发输出在 cv_homework/outputs/param_dev，正式输出在 cv_homework/outputs/param_test80。历史 V9、V10 和七方法 eval80 的入口分别为 run_v9.sh、v10_dev.py 和 run_eval80.sh。离线审计脚本依赖相应的开发实验输出，需先生成记录。模型、图像和仿真运行条件可能影响数值结果。
 
 上游代码许可见 [RoboTwin-LICENSE](repro/RoboTwin-LICENSE)。
+
+## 5. 可选的无卡 Sol 回放
+
+在生成的 RoboTwin-cv 中运行。内置 V9 开发集交接首败 601–603 的动作、精简日志和三视角仿真帧。预检只组装反馈，不读取密钥或调用服务。
+
+```bash
+unset CV_API_ENV
+./cv_homework/run_sol_replay.sh --dry-run --seeds 601 602 603 --methods V9-no-vision V9 Direct-no-vision Direct
+```
+
+实际请求会将提示和所选帧发送给指定外部服务，可能收费。将发布仓库的 [配置模板](repro/api.env.example) 复制到仓库外的 ~/.config/cv-homework/api.env，填写获准的 HTTPS 接口和密钥，设置权限 600。仅加载自己信任的 shell 文件。以下命令最多请求一次。
+
+```bash
+export CV_API_ENV="$HOME/.config/cv-homework/api.env"
+./cv_homework/run_sol_replay.sh --seeds 601 --methods Direct
+```
+
+结果位于 cv_homework/outputs/param_sol_replay。每例每方法仅生成一次修复并进行静态验证，不执行新仿真。Sol 使用 JSON 模式，没有本地 GBNF 和采样 seed，不计入正式 Qwen 对照。

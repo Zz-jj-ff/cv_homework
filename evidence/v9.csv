@@ -1,0 +1,64 @@
+task,seed,mode,first,won,attempts,outcomes,calls,images,tokens,failed_api,model_s,search_s,sim_s
+pick_dual_bottles,601,B1,1,1,1,success,1,2,485,0,5.332,0,51.971
+pick_dual_bottles,601,B2,1,1,1,success,1,2,485,0,5.332,0,51.971
+pick_dual_bottles,601,B3,1,1,1,success,1,2,485,0,5.332,0,51.971
+pick_dual_bottles,601,Resample,1,1,1,success,1,2,485,0,5.332,0,51.971
+pick_dual_bottles,601,Ours,1,1,1,success,1,2,485,0,5.332,0,51.971
+pick_dual_bottles,601,NoVision,1,1,1,success,1,2,485,0,5.332,0,51.971
+pick_dual_bottles,601,V9,1,1,1,success,1,2,485,0,5.332,0,51.971
+pick_dual_bottles,602,B1,1,1,1,success,1,2,478,0,2.666,0,59.816
+pick_dual_bottles,602,B2,1,1,1,success,1,2,478,0,2.666,0,59.816
+pick_dual_bottles,602,B3,1,1,1,success,1,2,478,0,2.666,0,59.816
+pick_dual_bottles,602,Resample,1,1,1,success,1,2,478,0,2.666,0,59.816
+pick_dual_bottles,602,Ours,1,1,1,success,1,2,478,0,2.666,0,59.816
+pick_dual_bottles,602,NoVision,1,1,1,success,1,2,478,0,2.666,0,59.816
+pick_dual_bottles,602,V9,1,1,1,success,1,2,478,0,2.666,0,59.816
+pick_dual_bottles,603,B1,1,1,1,success,1,2,492,0,4.315,0,57.095
+pick_dual_bottles,603,B2,1,1,1,success,1,2,492,0,4.315,0,57.095
+pick_dual_bottles,603,B3,1,1,1,success,1,2,492,0,4.315,0,57.095
+pick_dual_bottles,603,Resample,1,1,1,success,1,2,492,0,4.315,0,57.095
+pick_dual_bottles,603,Ours,1,1,1,success,1,2,492,0,4.315,0,57.095
+pick_dual_bottles,603,NoVision,1,1,1,success,1,2,492,0,4.315,0,57.095
+pick_dual_bottles,603,V9,1,1,1,success,1,2,492,0,4.315,0,57.095
+handover_block,601,B1,0,0,1,task_failure,1,2,570,0,1.474,0,20.337
+handover_block,601,B2,0,0,3,task_failure task_failure task_failure,3,2,1687,0,5.522,0,73.694
+handover_block,601,B3,0,0,3,task_failure task_failure task_failure,3,6,2083,0,4.125,0,71.381
+handover_block,601,Resample,0,0,3,task_failure task_failure task_failure,3,6,1703,0,3.516,0,61.096
+handover_block,601,Ours,0,0,3,task_failure task_failure task_failure,3,6,2577,0,4.02,0,60.971
+handover_block,601,NoVision,0,1,2,task_failure success,2,2,1452,0,1.858,0.134,41.915
+handover_block,601,V9,0,1,2,task_failure success,2,4,1653,0,3.042,0.133,40.436
+handover_block,602,B1,0,0,1,task_failure,1,2,556,0,1.669,0,18.034
+handover_block,602,B2,0,0,3,task_failure task_failure task_failure,3,2,1566,0,4.569,0,67.698
+handover_block,602,B3,0,0,3,task_failure task_failure task_failure,3,6,1929,0,4.443,0,58.222
+handover_block,602,Resample,0,0,3,task_failure task_failure task_failure,3,6,1682,0,3.159,0,59.039
+handover_block,602,Ours,0,0,3,task_failure task_failure invalid_candidate,3,6,2581,0,5.351,0,43.121
+handover_block,602,NoVision,0,0,3,task_failure task_failure task_failure,3,2,2269,0,2.688,0.28,65.738
+handover_block,602,V9,0,0,3,task_failure task_failure task_failure,3,6,2719,0,3.549,0.282,63.051
+handover_block,603,B1,0,0,1,task_failure,1,2,568,0,1.07,0,22.508
+handover_block,603,B2,0,0,3,task_failure task_failure task_failure,3,2,1604,0,3.289,0,65.526
+handover_block,603,B3,0,0,3,task_failure task_failure task_failure,3,6,1909,0,2.751,0,64.541
+handover_block,603,Resample,0,0,3,task_failure task_failure task_failure,3,6,1699,0,2.721,0,63.39
+handover_block,603,Ours,0,0,3,task_failure task_failure task_failure,3,6,2591,0,3.247,0,72.307
+handover_block,603,NoVision,0,1,3,task_failure task_failure success,3,2,2298,0,2.502,0.287,71.818
+handover_block,603,V9,0,0,3,task_failure task_failure task_failure,3,6,2751,0,2.717,0.284,67.37
+click_bell,601,B1,1,1,1,success,1,2,413,0,1.278,0,18.142
+click_bell,601,B2,1,1,1,success,1,2,413,0,1.278,0,18.142
+click_bell,601,B3,1,1,1,success,1,2,413,0,1.278,0,18.142
+click_bell,601,Resample,1,1,1,success,1,2,413,0,1.278,0,18.142
+click_bell,601,Ours,1,1,1,success,1,2,413,0,1.278,0,18.142
+click_bell,601,NoVision,1,1,1,success,1,2,413,0,1.278,0,18.142
+click_bell,601,V9,1,1,1,success,1,2,413,0,1.278,0,18.142
+click_bell,602,B1,1,1,1,success,1,2,396,0,1.121,0,11.741
+click_bell,602,B2,1,1,1,success,1,2,396,0,1.121,0,11.741
+click_bell,602,B3,1,1,1,success,1,2,396,0,1.121,0,11.741
+click_bell,602,Resample,1,1,1,success,1,2,396,0,1.121,0,11.741
+click_bell,602,Ours,1,1,1,success,1,2,396,0,1.121,0,11.741
+click_bell,602,NoVision,1,1,1,success,1,2,396,0,1.121,0,11.741
+click_bell,602,V9,1,1,1,success,1,2,396,0,1.121,0,11.741
+click_bell,603,B1,1,1,1,success,1,2,404,0,0.626,0,12.626
+click_bell,603,B2,1,1,1,success,1,2,404,0,0.626,0,12.626
+click_bell,603,B3,1,1,1,success,1,2,404,0,0.626,0,12.626
+click_bell,603,Resample,1,1,1,success,1,2,404,0,0.626,0,12.626
+click_bell,603,Ours,1,1,1,success,1,2,404,0,0.626,0,12.626
+click_bell,603,NoVision,1,1,1,success,1,2,404,0,0.626,0,12.626
+click_bell,603,V9,1,1,1,success,1,2,404,0,0.626,0,12.626

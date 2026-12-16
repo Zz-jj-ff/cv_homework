@@ -1,0 +1,5 @@
+task,seed,method,first,success,recovery,repairs,attempts,status,calls,sent,returned,images,prompt_tokens,completion_tokens,total_tokens,model_s,sim_s,search_s
+handover_block,803,V9-no-vision,0,1,1,1,2,success,2,2,2,2,2158,102,2260,27.400000000000002,31.4421,0.16854059003526345
+handover_block,803,V9,0,1,1,1,2,success,2,2,2,2,2158,102,2260,19.180000000000003,39.3405,0.1675701320054941
+handover_block,803,Direct-no-vision,0,1,1,1,2,success,2,2,2,2,1969,150,2119,26.57,28.5904,0.0
+handover_block,803,Direct,0,1,1,1,2,success,2,2,2,2,1969,150,2119,22.310000000000002,31.0967,0.0

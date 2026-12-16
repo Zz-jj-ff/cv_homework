@@ -1,0 +1,73 @@
+version,task,name,legacy,token,adapter
+V2-V10,pick_dual_bottles,carry_both_targets,"self.move(self.safe_place(ArmTag('left'), 'left_bottle', 'left_target'), self.safe_place(ArmTag('right'), 'right_bottle', 'right_target'))",transport both bottles targets,parameterized
+V2-V10,pick_dual_bottles,close_both,"self.move(self.close_gripper(ArmTag('left')), self.close_gripper(ArmTag('right')))",close_gripper both,parameterized
+V2-V10,pick_dual_bottles,grasp_both,"self.move(self.safe_grasp(ArmTag('left'), 'left_bottle'), self.safe_grasp(ArmTag('right'), 'right_bottle'))",grasp both bottles,parameterized
+V2-V10,pick_dual_bottles,grasp_both_near,"self.move(self.safe_grasp(ArmTag('left'), 'left_bottle', pre_grasp_dis=0.045), self.safe_grasp(ArmTag('right'), 'right_bottle', pre_grasp_dis=0.045))",grasp both bottles pre=0.045,parameterized
+V2-V10,pick_dual_bottles,lift_both,"self.move(self.move_by_displacement(ArmTag('left'), z=0.1), self.move_by_displacement(ArmTag('right'), z=0.1))",lift both,parameterized
+V2-V10,pick_dual_bottles,lift_both_short,"self.move(self.move_by_displacement(ArmTag('left'), z=0.06), self.move_by_displacement(ArmTag('right'), z=0.06))",lift both z=0.06,parameterized
+V2-V10,pick_dual_bottles,open_both,"self.move(self.open_gripper(ArmTag('left')), self.open_gripper(ArmTag('right')))",open_gripper both,parameterized
+V1,pick_dual_bottles,grasp_both,"self.safe_grasp(ArmTag('left'), 'left_bottle'), self.safe_grasp(ArmTag('right'), 'right_bottle')",,isolated legacy compiler only
+V1,pick_dual_bottles,lift_both,"self.move_by_displacement(ArmTag('left'), z=0.1), self.move_by_displacement(ArmTag('right'), z=0.1)",,isolated legacy compiler only
+V1,pick_dual_bottles,lift_both_short,"self.move_by_displacement(ArmTag('left'), z=0.06), self.move_by_displacement(ArmTag('right'), z=0.06)",,isolated legacy compiler only
+V1,pick_dual_bottles,hold_both,"self.close_gripper(ArmTag('left')), self.close_gripper(ArmTag('right'))",,isolated legacy compiler only
+V1,pick_dual_bottles,place_both,"self.safe_place(ArmTag('left'), 'left_bottle', 'left_target'), self.safe_place(ArmTag('right'), 'right_bottle', 'right_target')",,isolated legacy compiler only
+V1,pick_dual_bottles,open_both,"self.open_gripper(ArmTag('left')), self.open_gripper(ArmTag('right'))",,isolated legacy compiler only
+V2-V10,handover_block,carry_left_exchange,"self.move(self.safe_place(ArmTag('left'), 'block', 'exchange'))",transport left block exchange,parameterized
+V2-V10,handover_block,carry_right_pad,"self.move(self.safe_place(ArmTag('right'), 'block', 'pad'))",transport right block pad,parameterized
+V2-V10,handover_block,close_left,self.move(self.close_gripper(ArmTag('left'))),close_gripper left,parameterized
+V2-V10,handover_block,close_right,self.move(self.close_gripper(ArmTag('right'))),close_gripper right,parameterized
+V2-V10,handover_block,grasp_left,"self.move(self.safe_grasp(ArmTag('left'), 'block'))",grasp left block,parameterized
+V2-V10,handover_block,grasp_left_near,"self.move(self.safe_grasp(ArmTag('left'), 'block', pre_grasp_dis=0.045))",grasp left block pre=0.045,parameterized
+V2-V10,handover_block,grasp_right,"self.move(self.safe_grasp(ArmTag('right'), 'block'))",grasp right block,parameterized
+V2-V10,handover_block,grasp_right_near,"self.move(self.safe_grasp(ArmTag('right'), 'block', pre_grasp_dis=0.045))",grasp right block pre=0.045,parameterized
+V2-V10,handover_block,lift_left,"self.move(self.move_by_displacement(ArmTag('left'), z=0.1))",lift left,parameterized
+V2-V10,handover_block,lift_left_short,"self.move(self.move_by_displacement(ArmTag('left'), z=0.06))",lift left z=0.06,parameterized
+V2-V10,handover_block,lift_right,"self.move(self.move_by_displacement(ArmTag('right'), z=0.1))",lift right,parameterized
+V2-V10,handover_block,lift_right_short,"self.move(self.move_by_displacement(ArmTag('right'), z=0.06))",lift right z=0.06,parameterized
+V2-V10,handover_block,open_left,self.move(self.open_gripper(ArmTag('left'))),open_gripper left,parameterized
+V2-V10,handover_block,open_right,self.move(self.open_gripper(ArmTag('right'))),open_gripper right,parameterized
+V2-V10,handover_block,retreat_left,"self.move(self.move_by_displacement(ArmTag('left'), x=-0.1))",retreat left x=-0.1 z=0,parameterized
+V2-V10,handover_block,retreat_right,"self.move(self.move_by_displacement(ArmTag('right'), x=0.1))",retreat right x=0.1 z=0,parameterized
+V1,handover_block,grasp_left,"self.safe_grasp(ArmTag('left'), 'block')",,isolated legacy compiler only
+V1,handover_block,lift_left_short,"self.move_by_displacement(ArmTag('left'), z=0.05)",,isolated legacy compiler only
+V1,handover_block,lift_left,"self.move_by_displacement(ArmTag('left'), z=0.12)",,isolated legacy compiler only
+V1,handover_block,present_left,"self.safe_place(ArmTag('left'), 'block', 'exchange')",,isolated legacy compiler only
+V1,handover_block,grasp_right,"self.safe_grasp(ArmTag('right'), 'block')",,isolated legacy compiler only
+V1,handover_block,release_left,self.open_gripper(ArmTag('left')),,isolated legacy compiler only
+V1,handover_block,retreat_left,"self.move_by_displacement(ArmTag('left'), x=-0.1)",,isolated legacy compiler only
+V1,handover_block,place_right,"self.safe_place(ArmTag('right'), 'block', 'pad')",,isolated legacy compiler only
+V1,handover_block,release_right,self.open_gripper(ArmTag('right')),,isolated legacy compiler only
+V2-V10,click_bell,approach_left,"self.move(self.safe_grasp(ArmTag('left'), 'bell'))",approach left bell,parameterized
+V2-V10,click_bell,approach_right,"self.move(self.safe_grasp(ArmTag('right'), 'bell'))",approach right bell,parameterized
+V2-V10,click_bell,down_left,"self.move(self.safe_place(ArmTag('left'), 'bell', 'down'))",press left,parameterized
+V2-V10,click_bell,down_left_short,"self.move(self.safe_place(ArmTag('left'), 'bell', 'down_short'))",press left depth=0.035,parameterized
+V2-V10,click_bell,down_right,"self.move(self.safe_place(ArmTag('right'), 'bell', 'down'))",press right,parameterized
+V2-V10,click_bell,down_right_short,"self.move(self.safe_place(ArmTag('right'), 'bell', 'down_short'))",press right depth=0.035,parameterized
+V1,click_bell,press,self.safe_click('bell'),,isolated legacy compiler only
+V1,click_bell,return_left,self.back_to_origin(ArmTag('left')),,isolated legacy compiler only
+V2-V10,stack_blocks_two,carry_left_green_to_center,"self.move(self.safe_place(ArmTag('left'), 'green', 'center'))",transport left green center,parameterized
+V2-V10,stack_blocks_two,carry_left_green_to_red,"self.move(self.safe_place(ArmTag('left'), 'green', 'red'))",transport left green red,parameterized
+V2-V10,stack_blocks_two,carry_left_red_to_center,"self.move(self.safe_place(ArmTag('left'), 'red', 'center'))",transport left red center,parameterized
+V2-V10,stack_blocks_two,carry_left_red_to_green,"self.move(self.safe_place(ArmTag('left'), 'red', 'green'))",transport left red green,parameterized
+V2-V10,stack_blocks_two,carry_right_green_to_center,"self.move(self.safe_place(ArmTag('right'), 'green', 'center'))",transport right green center,parameterized
+V2-V10,stack_blocks_two,carry_right_green_to_red,"self.move(self.safe_place(ArmTag('right'), 'green', 'red'))",transport right green red,parameterized
+V2-V10,stack_blocks_two,carry_right_red_to_center,"self.move(self.safe_place(ArmTag('right'), 'red', 'center'))",transport right red center,parameterized
+V2-V10,stack_blocks_two,carry_right_red_to_green,"self.move(self.safe_place(ArmTag('right'), 'red', 'green'))",transport right red green,parameterized
+V2-V10,stack_blocks_two,close_left,self.move(self.close_gripper(ArmTag('left'))),close_gripper left,parameterized
+V2-V10,stack_blocks_two,close_right,self.move(self.close_gripper(ArmTag('right'))),close_gripper right,parameterized
+V2-V10,stack_blocks_two,grasp_left_green,"self.move(self.safe_grasp(ArmTag('left'), 'green'))",grasp left green,parameterized
+V2-V10,stack_blocks_two,grasp_left_green_near,"self.move(self.safe_grasp(ArmTag('left'), 'green', pre_grasp_dis=0.045))",grasp left green pre=0.045,parameterized
+V2-V10,stack_blocks_two,grasp_left_red,"self.move(self.safe_grasp(ArmTag('left'), 'red'))",grasp left red,parameterized
+V2-V10,stack_blocks_two,grasp_left_red_near,"self.move(self.safe_grasp(ArmTag('left'), 'red', pre_grasp_dis=0.045))",grasp left red pre=0.045,parameterized
+V2-V10,stack_blocks_two,grasp_right_green,"self.move(self.safe_grasp(ArmTag('right'), 'green'))",grasp right green,parameterized
+V2-V10,stack_blocks_two,grasp_right_green_near,"self.move(self.safe_grasp(ArmTag('right'), 'green', pre_grasp_dis=0.045))",grasp right green pre=0.045,parameterized
+V2-V10,stack_blocks_two,grasp_right_red,"self.move(self.safe_grasp(ArmTag('right'), 'red'))",grasp right red,parameterized
+V2-V10,stack_blocks_two,grasp_right_red_near,"self.move(self.safe_grasp(ArmTag('right'), 'red', pre_grasp_dis=0.045))",grasp right red pre=0.045,parameterized
+V2-V10,stack_blocks_two,lift_left,"self.move(self.move_by_displacement(ArmTag('left'), z=0.1))",lift left,parameterized
+V2-V10,stack_blocks_two,lift_left_short,"self.move(self.move_by_displacement(ArmTag('left'), z=0.06))",lift left z=0.06,parameterized
+V2-V10,stack_blocks_two,lift_right,"self.move(self.move_by_displacement(ArmTag('right'), z=0.1))",lift right,parameterized
+V2-V10,stack_blocks_two,lift_right_short,"self.move(self.move_by_displacement(ArmTag('right'), z=0.06))",lift right z=0.06,parameterized
+V2-V10,stack_blocks_two,open_left,self.move(self.open_gripper(ArmTag('left'))),open_gripper left,parameterized
+V2-V10,stack_blocks_two,open_right,self.move(self.open_gripper(ArmTag('right'))),open_gripper right,parameterized
+V2-V10,stack_blocks_two,retreat_left,"self.move(self.move_by_displacement(ArmTag('left'), z=0.1))",retreat left,parameterized
+V2-V10,stack_blocks_two,retreat_right,"self.move(self.move_by_displacement(ArmTag('right'), z=0.1))",retreat right,parameterized
