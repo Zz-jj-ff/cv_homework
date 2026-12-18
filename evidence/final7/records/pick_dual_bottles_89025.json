@@ -1,0 +1,141 @@
+{
+  "reset_sha256": {
+    "cam_head": "25e1f852c22d36ef197bb31a51293319457acfc8b80ea90a9677121f01465f60",
+    "cam_left_wrist": "774c555294eaa81c2cae346db8167b4a7c91e49b762d3438eb5b6e864d906e41",
+    "cam_right_wrist": "5c32f023382899adb885f5996b07940852fd13b7b3b5a8b522098260627c0882"
+  },
+  "trials": {
+    "initial": {
+      "scope": {
+        "method": "initial",
+        "shared_initial": true,
+        "extended": true,
+        "visual": false,
+        "images": 2,
+        "chars": 3182,
+        "prompt_hash": "e7b6b08af882b38df5e2645eda9d3587b3ee7f9f0eba91e03db4c9d2e9d39d0c"
+      },
+      "user": "Goal: Lift both bottles to their targets and keep holding them. OBJ left_bottle/right_bottle. TARGET left_target/right_target. Match object and target side to arm. both uses bottles and targets. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. pre and grasp depth are approach-axis standoffs (depth<pre); press depth down. transport/place xyz are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ pre 0.025..0.16 default 0.08 depth -0.015..0.035 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ pre 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local xyz +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m). Image-plane sides (uncertain, not reachability): {\"left_bottle\":\"left\",\"right_bottle\":\"right\"}\nInitial head and left wrist RGB. Return JSON only {\"steps\":[\"skill ARM ...\", \"...\"],\"reason\":\"brief\"} with a complete program.",
+      "images": [
+        {
+          "source": "observation/initial_cam_head.png",
+          "rgb": "rgb/25e1f852c22d36ef197bb31a51293319457acfc8b80ea90a9677121f01465f60.png"
+        },
+        {
+          "source": "observation/initial_cam_left_wrist.png",
+          "rgb": "rgb/774c555294eaa81c2cae346db8167b4a7c91e49b762d3438eb5b6e864d906e41.png"
+        }
+      ],
+      "response": "{\"steps\":[\"grasp left left_bottle & grasp right right_bottle\",\"transport left left_bottle left_target & transport right right_bottle right_target\"],\"reason\":\"Grasp both bottles in parallel, then lift them to their matching targets while keeping both grips closed.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left left_bottle & grasp right right_bottle'))\n    self.move(self.skill('transport left left_bottle left_target & transport right right_bottle right_target'))\n",
+      "outcome": {
+        "task_success": true,
+        "failure_category": "success",
+        "plan_failure_index": null
+      },
+      "reset_sha256": {
+        "cam_head": "25e1f852c22d36ef197bb31a51293319457acfc8b80ea90a9677121f01465f60",
+        "cam_left_wrist": "774c555294eaa81c2cae346db8167b4a7c91e49b762d3438eb5b6e864d906e41",
+        "cam_right_wrist": "5c32f023382899adb885f5996b07940852fd13b7b3b5a8b522098260627c0882"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left left_bottle & grasp right right_bottle'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592545.4706326,
+          "finished_at_unix": 1797592558.466354,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('transport left left_bottle left_target & transport right right_bottle right_target'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592558.4663825,
+          "finished_at_unix": 1797592559.4683824,
+          "move_returned": true,
+          "plan_success": true
+        }
+      ],
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.reach_target",
+              "right.reach_target"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.reach_target",
+              "right.reach_target"
+            ]
+          ],
+          "release_returned": false
+        }
+      ]
+    }
+  }
+}

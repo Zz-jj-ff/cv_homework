@@ -1,0 +1,3907 @@
+{
+  "reset_sha256": {
+    "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+    "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+    "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+  },
+  "trials": {
+    "initial": {
+      "scope": {
+        "method": "initial",
+        "shared_initial": true,
+        "extended": true,
+        "visual": false,
+        "images": 2,
+        "chars": 3183,
+        "prompt_hash": "813ccb4d3f6323040096ec2ead6dbf7c7a3642e3bf85101d2738f336336c8467"
+      },
+      "user": "Goal: Stack the green block on the red block at the center of the table. Leave both released. OBJ red/green. TARGET center/red/green. Use the other block as support or center. No simultaneous motion of support. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. pre and grasp depth are approach-axis standoffs (depth<pre); press depth down. transport/place xyz are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ pre 0.025..0.16 default 0.08 depth -0.015..0.035 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ pre 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local xyz +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m). Image-plane sides (uncertain, not reachability): {\"red\":\"right\",\"green\":\"left\"}\nInitial head and left wrist RGB. Return JSON only {\"steps\":[\"skill ARM ...\", \"...\"],\"reason\":\"brief\"} with a complete program.",
+      "images": [
+        {
+          "source": "observation/initial_cam_head.png",
+          "rgb": "rgb/0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715.png"
+        },
+        {
+          "source": "observation/initial_cam_left_wrist.png",
+          "rgb": "rgb/a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254.png"
+        }
+      ],
+      "response": "{\"steps\":[\"grasp left green & grasp right red\",\"place right red center\",\"place left green red\"],\"reason\":\"Grasp both blocks in parallel, release red at the table center, then stack and release green on the stationary red block.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left green & grasp right red'))\n    self.move(self.skill('place right red center'))\n    self.move(self.skill('place left green red'))\n",
+      "outcome": {
+        "task_success": false,
+        "failure_category": "execution_not_performed",
+        "plan_failure_index": 1
+      },
+      "reset_sha256": {
+        "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+        "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+        "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left green & grasp right red'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591636.0850713,
+          "finished_at_unix": 1797591637.1752625,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('place right red center'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591637.1752913,
+          "finished_at_unix": 1797591637.8962457,
+          "move_returned": false,
+          "plan_success": false
+        },
+        {
+          "index": 2,
+          "action": "self.move(self.skill('place left green red'))",
+          "before": {
+            "cam_head": "action_002_before_cam_head.png",
+            "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_002_after_cam_head.png",
+            "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591637.8962913,
+          "finished_at_unix": 1797591638.6803486,
+          "move_returned": false,
+          "plan_success": false
+        }
+      ],
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [],
+          "status": "halt",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "failed_group": [
+            "right.approach"
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 2,
+          "completed": [],
+          "status": "skipped"
+        }
+      ]
+    },
+    "B2_2": {
+      "scope": {
+        "method": "B2",
+        "shared_initial": false,
+        "extended": true,
+        "visual": false,
+        "images": 0,
+        "chars": 3656,
+        "prompt_hash": "5c8738432c8dabdaf04cf98415e5d86aa63ae50b4215942fe9359311c4ec9e0c"
+      },
+      "user": "Goal: Stack the green block on the red block at the center of the table. Leave both released. OBJ red/green. TARGET center/red/green. Use the other block as support or center. No simultaneous motion of support. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. pre and grasp depth are approach-axis standoffs (depth<pre); press depth down. transport/place xyz are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ pre 0.025..0.16 default 0.08 depth -0.015..0.035 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ pre 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local xyz +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m).\nAll prior attempts failed. moves=[index,return]; true does not prove success. Links=[producer,consumer,fact]. Keep working actions. Return JSON only {\"program\":[...],\"reason\":\"brief\"}. Build the corrected full sequence (1..9 items). An integer copies one zero-based current step. A string writes a complete new skill command including any changed numeric arguments. Omit indices to delete, reorder to move. Correct all conflicts.\n{\"previous\":[],\"current\":{\"0\":\"grasp left green & grasp right red\",\"1\":\"place right red center\",\"2\":\"place left green red\"},\"evidence\":{\"success\":false,\"exception\":null,\"statement\":null,\"moves\":[[0,true],[1,false]],\"prior\":[\"failed\"]},\"remaining\":2}",
+      "images": [],
+      "response": "{\"program\":[0,\"lift left z=0.12 & lift right z=0.12\",1,\"retreat right z=0.12 & place left green red\"],\"reason\":\"Lift both blocks before transport to avoid table interference. Release red at center, then clear the right hand while placing and releasing green on the stationary red block.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left green & grasp right red'))\n    self.move(self.skill('lift left z=0.12 & lift right z=0.12'))\n    self.move(self.skill('place right red center'))\n    self.move(self.skill('place left green red & retreat right z=0.12'))\n",
+      "outcome": {
+        "task_success": false,
+        "failure_category": "execution_not_performed",
+        "plan_failure_index": 2
+      },
+      "reset_sha256": {
+        "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+        "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+        "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left green & grasp right red'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591672.9227183,
+          "finished_at_unix": 1797591673.625659,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('lift left z=0.12 & lift right z=0.12'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591673.6256802,
+          "finished_at_unix": 1797591674.3422463,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 2,
+          "action": "self.move(self.skill('place right red center'))",
+          "before": {
+            "cam_head": "action_002_before_cam_head.png",
+            "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_002_after_cam_head.png",
+            "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591674.3422594,
+          "finished_at_unix": 1797591675.0732496,
+          "move_returned": false,
+          "plan_success": false
+        },
+        {
+          "index": 3,
+          "action": "self.move(self.skill('place left green red & retreat right z=0.12'))",
+          "before": {
+            "cam_head": "action_003_before_cam_head.png",
+            "cam_left_wrist": "action_003_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_003_after_cam_head.png",
+            "cam_left_wrist": "action_003_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591675.073268,
+          "finished_at_unix": 1797591675.7994328,
+          "move_returned": false,
+          "plan_success": false
+        }
+      ],
+      "feedback": {
+        "success": false,
+        "exception": null,
+        "statement": null,
+        "moves": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            false
+          ]
+        ],
+        "prior": [
+          "failed"
+        ]
+      },
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 2,
+          "completed": [],
+          "status": "halt",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "failed_group": [
+            "right.approach"
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 3,
+          "completed": [],
+          "status": "skipped"
+        }
+      ],
+      "diff": "--- \n+++ \n@@ -1,4 +1,5 @@\n def play_once(self):\n     self.move(self.skill('grasp left green & grasp right red'))\n+    self.move(self.skill('lift left z=0.12 & lift right z=0.12'))\n     self.move(self.skill('place right red center'))\n-    self.move(self.skill('place left green red'))\n+    self.move(self.skill('place left green red & retreat right z=0.12'))\n"
+    },
+    "B2_3": {
+      "scope": {
+        "method": "B2",
+        "shared_initial": false,
+        "extended": true,
+        "visual": false,
+        "images": 0,
+        "chars": 3826,
+        "prompt_hash": "0f2794a42347f8182b8011f202b0952135cafaf78100fe738f4962cef56ab026"
+      },
+      "user": "Goal: Stack the green block on the red block at the center of the table. Leave both released. OBJ red/green. TARGET center/red/green. Use the other block as support or center. No simultaneous motion of support. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. pre and grasp depth are approach-axis standoffs (depth<pre); press depth down. transport/place xyz are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ pre 0.025..0.16 default 0.08 depth -0.015..0.035 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ pre 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local xyz +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m).\nAll prior attempts failed. moves=[index,return]; true does not prove success. Links=[producer,consumer,fact]. Keep working actions. Return JSON only {\"program\":[...],\"reason\":\"brief\"}. Build the corrected full sequence (1..9 items). An integer copies one zero-based current step. A string writes a complete new skill command including any changed numeric arguments. Omit indices to delete, reorder to move. Correct all conflicts.\n{\"previous\":[[\"grasp left green & grasp right red\",\"place right red center\",\"place left green red\"]],\"current\":{\"0\":\"grasp left green & grasp right red\",\"1\":\"lift left z=0.12 & lift right z=0.12\",\"2\":\"place right red center\",\"3\":\"place left green red & retreat right z=0.12\"},\"evidence\":{\"success\":false,\"exception\":null,\"statement\":null,\"moves\":[[0,true],[1,true],[2,false]],\"prior\":[\"failed\",\"failed\"]},\"remaining\":1}",
+      "images": [],
+      "response": "{\"program\":[0,1,\"move_relative left x=-0.12\",\"place_relative right red center clearance=0.14\",\"retreat right z=0.12\",\"place_relative left green red clearance=0.10\"],\"reason\":\"Keep successful grasps and lifts. Clear the held green from the center-placement path, release red at center, and withdraw the right hand before stacking and releasing green.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left green & grasp right red'))\n    self.move(self.skill('lift left z=0.12 & lift right z=0.12'))\n    self.move(self.skill('move_relative left x=-0.12'))\n    self.move(self.skill('place_relative right red center clearance=0.14'))\n    self.move(self.skill('retreat right z=0.12'))\n    self.move(self.skill('place_relative left green red clearance=0.1'))\n",
+      "outcome": {
+        "task_success": false,
+        "failure_category": "task_failure",
+        "plan_failure_index": null
+      },
+      "reset_sha256": {
+        "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+        "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+        "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left green & grasp right red'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591715.5207174,
+          "finished_at_unix": 1797591716.6042128,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('lift left z=0.12 & lift right z=0.12'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591716.6042404,
+          "finished_at_unix": 1797591717.4363418,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 2,
+          "action": "self.move(self.skill('move_relative left x=-0.12'))",
+          "before": {
+            "cam_head": "action_002_before_cam_head.png",
+            "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_002_after_cam_head.png",
+            "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591717.4363675,
+          "finished_at_unix": 1797591718.531217,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 3,
+          "action": "self.move(self.skill('place_relative right red center clearance=0.14'))",
+          "before": {
+            "cam_head": "action_003_before_cam_head.png",
+            "cam_left_wrist": "action_003_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_003_after_cam_head.png",
+            "cam_left_wrist": "action_003_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591718.531243,
+          "finished_at_unix": 1797591719.2933686,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 4,
+          "action": "self.move(self.skill('retreat right z=0.12'))",
+          "before": {
+            "cam_head": "action_004_before_cam_head.png",
+            "cam_left_wrist": "action_004_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_004_after_cam_head.png",
+            "cam_left_wrist": "action_004_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591719.293387,
+          "finished_at_unix": 1797591720.3775933,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 5,
+          "action": "self.move(self.skill('place_relative left green red clearance=0.1'))",
+          "before": {
+            "cam_head": "action_005_before_cam_head.png",
+            "cam_left_wrist": "action_005_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_005_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_005_after_cam_head.png",
+            "cam_left_wrist": "action_005_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_005_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591720.3776164,
+          "finished_at_unix": 1797591721.1143725,
+          "move_returned": true,
+          "plan_success": true
+        }
+      ],
+      "feedback": {
+        "success": false,
+        "exception": null,
+        "statement": null,
+        "moves": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            true
+          ],
+          [
+            2,
+            false
+          ]
+        ],
+        "prior": [
+          "failed",
+          "failed"
+        ]
+      },
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 2,
+          "completed": [
+            [
+              "left.move_relative"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.move_relative"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 3,
+          "completed": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "release_returned": true
+        },
+        {
+          "step": 4,
+          "completed": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 5,
+          "completed": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "release_returned": true
+        }
+      ],
+      "diff": "--- \n+++ \n@@ -1,5 +1,7 @@\n def play_once(self):\n     self.move(self.skill('grasp left green & grasp right red'))\n     self.move(self.skill('lift left z=0.12 & lift right z=0.12'))\n-    self.move(self.skill('place right red center'))\n-    self.move(self.skill('place left green red & retreat right z=0.12'))\n+    self.move(self.skill('move_relative left x=-0.12'))\n+    self.move(self.skill('place_relative right red center clearance=0.14'))\n+    self.move(self.skill('retreat right z=0.12'))\n+    self.move(self.skill('place_relative left green red clearance=0.1'))\n"
+    },
+    "B3_2": {
+      "scope": {
+        "method": "B3",
+        "shared_initial": false,
+        "extended": true,
+        "visual": true,
+        "images": 2,
+        "chars": 3656,
+        "prompt_hash": "5c8738432c8dabdaf04cf98415e5d86aa63ae50b4215942fe9359311c4ec9e0c"
+      },
+      "user": "Goal: Stack the green block on the red block at the center of the table. Leave both released. OBJ red/green. TARGET center/red/green. Use the other block as support or center. No simultaneous motion of support. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. pre and grasp depth are approach-axis standoffs (depth<pre); press depth down. transport/place xyz are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ pre 0.025..0.16 default 0.08 depth -0.015..0.035 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ pre 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local xyz +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m).\nAll prior attempts failed. moves=[index,return]; true does not prove success. Links=[producer,consumer,fact]. Keep working actions. Return JSON only {\"program\":[...],\"reason\":\"brief\"}. Build the corrected full sequence (1..9 items). An integer copies one zero-based current step. A string writes a complete new skill command including any changed numeric arguments. Omit indices to delete, reorder to move. Correct all conflicts.\n{\"previous\":[],\"current\":{\"0\":\"grasp left green & grasp right red\",\"1\":\"place right red center\",\"2\":\"place left green red\"},\"evidence\":{\"success\":false,\"exception\":null,\"statement\":null,\"moves\":[[0,true],[1,false]],\"prior\":[\"failed\"]},\"remaining\":2}",
+      "images": [
+        {
+          "source": "initial/action_001_before_cam_head.png",
+          "rgb": "rgb/343c0ba5ee5342d9524c4113fea8d11ebeb38053a1fc93be2793858f3e717d22.png"
+        },
+        {
+          "source": "initial/action_001_after_cam_head.png",
+          "rgb": "rgb/343c0ba5ee5342d9524c4113fea8d11ebeb38053a1fc93be2793858f3e717d22.png"
+        }
+      ],
+      "response": "{\"program\":[0,\"lift left z=0.1 & lift right z=0.1\",1,2],\"reason\":\"Keep the successful grasps, then lift both blocks for clearance before placing red at center and releasing green on top. Keep red stationary during stacking.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left green & grasp right red'))\n    self.move(self.skill('lift left & lift right'))\n    self.move(self.skill('place right red center'))\n    self.move(self.skill('place left green red'))\n",
+      "outcome": {
+        "task_success": false,
+        "failure_category": "execution_not_performed",
+        "plan_failure_index": 2
+      },
+      "reset_sha256": {
+        "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+        "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+        "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left green & grasp right red'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591752.2855592,
+          "finished_at_unix": 1797591752.9515932,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('lift left & lift right'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591752.9516237,
+          "finished_at_unix": 1797591753.5366194,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 2,
+          "action": "self.move(self.skill('place right red center'))",
+          "before": {
+            "cam_head": "action_002_before_cam_head.png",
+            "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_002_after_cam_head.png",
+            "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591753.5366502,
+          "finished_at_unix": 1797591754.2779274,
+          "move_returned": false,
+          "plan_success": false
+        },
+        {
+          "index": 3,
+          "action": "self.move(self.skill('place left green red'))",
+          "before": {
+            "cam_head": "action_003_before_cam_head.png",
+            "cam_left_wrist": "action_003_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_003_after_cam_head.png",
+            "cam_left_wrist": "action_003_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591754.2779593,
+          "finished_at_unix": 1797591755.0401976,
+          "move_returned": false,
+          "plan_success": false
+        }
+      ],
+      "feedback": {
+        "success": false,
+        "exception": null,
+        "statement": null,
+        "moves": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            false
+          ]
+        ],
+        "prior": [
+          "failed"
+        ]
+      },
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 2,
+          "completed": [],
+          "status": "halt",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "failed_group": [
+            "right.approach"
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 3,
+          "completed": [],
+          "status": "skipped"
+        }
+      ],
+      "diff": "--- \n+++ \n@@ -1,4 +1,5 @@\n def play_once(self):\n     self.move(self.skill('grasp left green & grasp right red'))\n+    self.move(self.skill('lift left & lift right'))\n     self.move(self.skill('place right red center'))\n     self.move(self.skill('place left green red'))\n"
+    },
+    "B3_3": {
+      "scope": {
+        "method": "B3",
+        "shared_initial": false,
+        "extended": true,
+        "visual": true,
+        "images": 2,
+        "chars": 3789,
+        "prompt_hash": "0d562c4af6e675d39521938c4c37a2d78ced9762a4a48e7ecafeccf77c03032c"
+      },
+      "user": "Goal: Stack the green block on the red block at the center of the table. Leave both released. OBJ red/green. TARGET center/red/green. Use the other block as support or center. No simultaneous motion of support. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. pre and grasp depth are approach-axis standoffs (depth<pre); press depth down. transport/place xyz are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ pre 0.025..0.16 default 0.08 depth -0.015..0.035 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ pre 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local xyz +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m).\nAll prior attempts failed. moves=[index,return]; true does not prove success. Links=[producer,consumer,fact]. Keep working actions. Return JSON only {\"program\":[...],\"reason\":\"brief\"}. Build the corrected full sequence (1..9 items). An integer copies one zero-based current step. A string writes a complete new skill command including any changed numeric arguments. Omit indices to delete, reorder to move. Correct all conflicts.\n{\"previous\":[[\"grasp left green & grasp right red\",\"place right red center\",\"place left green red\"]],\"current\":{\"0\":\"grasp left green & grasp right red\",\"1\":\"lift left & lift right\",\"2\":\"place right red center\",\"3\":\"place left green red\"},\"evidence\":{\"success\":false,\"exception\":null,\"statement\":null,\"moves\":[[0,true],[1,true],[2,false]],\"prior\":[\"failed\",\"failed\"]},\"remaining\":1}",
+      "images": [
+        {
+          "source": "B3_2/action_002_before_cam_head.png",
+          "rgb": "rgb/c4735b340ce1a4af1e67bdcbb6da2dfae7d9579dd018b9163d3d577789f9005f.png"
+        },
+        {
+          "source": "B3_2/action_002_after_cam_head.png",
+          "rgb": "rgb/c4735b340ce1a4af1e67bdcbb6da2dfae7d9579dd018b9163d3d577789f9005f.png"
+        }
+      ],
+      "response": "{\"program\":[0,1,\"place_relative right red center clearance=0.12\",\"retreat right z=0.12\",\"place_relative left green red clearance=0.12\"],\"reason\":\"Keep the successful grasps and lifts. Use higher-clearance placement for red, then clear the right hand before stacking and releasing green on the stationary red block.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left green & grasp right red'))\n    self.move(self.skill('lift left & lift right'))\n    self.move(self.skill('place_relative right red center clearance=0.12'))\n    self.move(self.skill('retreat right z=0.12'))\n    self.move(self.skill('place_relative left green red clearance=0.12'))\n",
+      "outcome": {
+        "task_success": false,
+        "failure_category": "task_failure",
+        "plan_failure_index": null
+      },
+      "reset_sha256": {
+        "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+        "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+        "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left green & grasp right red'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591791.1432507,
+          "finished_at_unix": 1797591792.0692296,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('lift left & lift right'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591792.069262,
+          "finished_at_unix": 1797591792.8341951,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 2,
+          "action": "self.move(self.skill('place_relative right red center clearance=0.12'))",
+          "before": {
+            "cam_head": "action_002_before_cam_head.png",
+            "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_002_after_cam_head.png",
+            "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591792.8342233,
+          "finished_at_unix": 1797591793.567226,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 3,
+          "action": "self.move(self.skill('retreat right z=0.12'))",
+          "before": {
+            "cam_head": "action_003_before_cam_head.png",
+            "cam_left_wrist": "action_003_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_003_after_cam_head.png",
+            "cam_left_wrist": "action_003_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591793.5672743,
+          "finished_at_unix": 1797591794.2036748,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 4,
+          "action": "self.move(self.skill('place_relative left green red clearance=0.12'))",
+          "before": {
+            "cam_head": "action_004_before_cam_head.png",
+            "cam_left_wrist": "action_004_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_004_after_cam_head.png",
+            "cam_left_wrist": "action_004_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591794.203702,
+          "finished_at_unix": 1797591795.1373134,
+          "move_returned": true,
+          "plan_success": true
+        }
+      ],
+      "feedback": {
+        "success": false,
+        "exception": null,
+        "statement": null,
+        "moves": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            true
+          ],
+          [
+            2,
+            false
+          ]
+        ],
+        "prior": [
+          "failed",
+          "failed"
+        ]
+      },
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 2,
+          "completed": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "release_returned": true
+        },
+        {
+          "step": 3,
+          "completed": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 4,
+          "completed": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "release_returned": true
+        }
+      ],
+      "diff": "--- \n+++ \n@@ -1,5 +1,6 @@\n def play_once(self):\n     self.move(self.skill('grasp left green & grasp right red'))\n     self.move(self.skill('lift left & lift right'))\n-    self.move(self.skill('place right red center'))\n-    self.move(self.skill('place left green red'))\n+    self.move(self.skill('place_relative right red center clearance=0.12'))\n+    self.move(self.skill('retreat right z=0.12'))\n+    self.move(self.skill('place_relative left green red clearance=0.12'))\n"
+    },
+    "Resample_2": {
+      "scope": {
+        "method": "Resample",
+        "shared_initial": false,
+        "extended": true,
+        "visual": false,
+        "images": 2,
+        "chars": 3183,
+        "prompt_hash": "813ccb4d3f6323040096ec2ead6dbf7c7a3642e3bf85101d2738f336336c8467"
+      },
+      "user": "Goal: Stack the green block on the red block at the center of the table. Leave both released. OBJ red/green. TARGET center/red/green. Use the other block as support or center. No simultaneous motion of support. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. pre and grasp depth are approach-axis standoffs (depth<pre); press depth down. transport/place xyz are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ pre 0.025..0.16 default 0.08 depth -0.015..0.035 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ pre 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local xyz +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m). Image-plane sides (uncertain, not reachability): {\"red\":\"right\",\"green\":\"left\"}\nInitial head and left wrist RGB. Return JSON only {\"steps\":[\"skill ARM ...\", \"...\"],\"reason\":\"brief\"} with a complete program.",
+      "images": [
+        {
+          "source": "observation/initial_cam_head.png",
+          "rgb": "rgb/0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715.png"
+        },
+        {
+          "source": "observation/initial_cam_left_wrist.png",
+          "rgb": "rgb/a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254.png"
+        }
+      ],
+      "response": "{\"steps\":[\"grasp left green & grasp right red\",\"lift left & lift right\",\"place right red center\",\"place left green red\"],\"reason\":\"Lift both blocks clear, release red at the table center, then release green on top while red remains stationary.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left green & grasp right red'))\n    self.move(self.skill('lift left & lift right'))\n    self.move(self.skill('place right red center'))\n    self.move(self.skill('place left green red'))\n",
+      "outcome": {
+        "task_success": false,
+        "failure_category": "execution_not_performed",
+        "plan_failure_index": 2
+      },
+      "reset_sha256": {
+        "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+        "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+        "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left green & grasp right red'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591831.864181,
+          "finished_at_unix": 1797591833.1440465,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('lift left & lift right'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591833.1440742,
+          "finished_at_unix": 1797591833.757226,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 2,
+          "action": "self.move(self.skill('place right red center'))",
+          "before": {
+            "cam_head": "action_002_before_cam_head.png",
+            "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_002_after_cam_head.png",
+            "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591833.7572577,
+          "finished_at_unix": 1797591834.4875395,
+          "move_returned": false,
+          "plan_success": false
+        },
+        {
+          "index": 3,
+          "action": "self.move(self.skill('place left green red'))",
+          "before": {
+            "cam_head": "action_003_before_cam_head.png",
+            "cam_left_wrist": "action_003_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_003_after_cam_head.png",
+            "cam_left_wrist": "action_003_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591834.4875705,
+          "finished_at_unix": 1797591835.2330916,
+          "move_returned": false,
+          "plan_success": false
+        }
+      ],
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 2,
+          "completed": [],
+          "status": "halt",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "failed_group": [
+            "right.approach"
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 3,
+          "completed": [],
+          "status": "skipped"
+        }
+      ],
+      "diff": "--- \n+++ \n@@ -1,4 +1,5 @@\n def play_once(self):\n     self.move(self.skill('grasp left green & grasp right red'))\n+    self.move(self.skill('lift left & lift right'))\n     self.move(self.skill('place right red center'))\n     self.move(self.skill('place left green red'))\n"
+    },
+    "Resample_3": {
+      "scope": {
+        "method": "Resample",
+        "shared_initial": false,
+        "extended": true,
+        "visual": false,
+        "images": 2,
+        "chars": 3183,
+        "prompt_hash": "813ccb4d3f6323040096ec2ead6dbf7c7a3642e3bf85101d2738f336336c8467"
+      },
+      "user": "Goal: Stack the green block on the red block at the center of the table. Leave both released. OBJ red/green. TARGET center/red/green. Use the other block as support or center. No simultaneous motion of support. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. pre and grasp depth are approach-axis standoffs (depth<pre); press depth down. transport/place xyz are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ pre 0.025..0.16 default 0.08 depth -0.015..0.035 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ pre 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local xyz +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m). Image-plane sides (uncertain, not reachability): {\"red\":\"right\",\"green\":\"left\"}\nInitial head and left wrist RGB. Return JSON only {\"steps\":[\"skill ARM ...\", \"...\"],\"reason\":\"brief\"} with a complete program.",
+      "images": [
+        {
+          "source": "observation/initial_cam_head.png",
+          "rgb": "rgb/0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715.png"
+        },
+        {
+          "source": "observation/initial_cam_left_wrist.png",
+          "rgb": "rgb/a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254.png"
+        }
+      ],
+      "response": "{\"steps\":[\"grasp left green & grasp right red\",\"lift left & lift right\",\"place right red center\",\"place left green red\"],\"reason\":\"Lift both blocks clear, release red at the center, then stack and release green while red remains stationary.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left green & grasp right red'))\n    self.move(self.skill('lift left & lift right'))\n    self.move(self.skill('place right red center'))\n    self.move(self.skill('place left green red'))\n",
+      "outcome": {
+        "task_success": false,
+        "failure_category": "execution_not_performed",
+        "plan_failure_index": 2
+      },
+      "reset_sha256": {
+        "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+        "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+        "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left green & grasp right red'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591861.8375168,
+          "finished_at_unix": 1797591862.6836128,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('lift left & lift right'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591862.6836393,
+          "finished_at_unix": 1797591863.443838,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 2,
+          "action": "self.move(self.skill('place right red center'))",
+          "before": {
+            "cam_head": "action_002_before_cam_head.png",
+            "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_002_after_cam_head.png",
+            "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591863.4438646,
+          "finished_at_unix": 1797591864.2498026,
+          "move_returned": false,
+          "plan_success": false
+        },
+        {
+          "index": 3,
+          "action": "self.move(self.skill('place left green red'))",
+          "before": {
+            "cam_head": "action_003_before_cam_head.png",
+            "cam_left_wrist": "action_003_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_003_after_cam_head.png",
+            "cam_left_wrist": "action_003_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591864.2498343,
+          "finished_at_unix": 1797591865.0567331,
+          "move_returned": false,
+          "plan_success": false
+        }
+      ],
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 2,
+          "completed": [],
+          "status": "halt",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "failed_group": [
+            "right.approach"
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 3,
+          "completed": [],
+          "status": "skipped"
+        }
+      ],
+      "diff": ""
+    },
+    "P2_2": {
+      "scope": {
+        "method": "P2",
+        "shared_initial": false,
+        "extended": true,
+        "visual": true,
+        "images": 2,
+        "chars": 5139,
+        "prompt_hash": "a9548dd445a2609cde079936f883220a8f225c8bf6ab7d311fcfbfd834549bb0"
+      },
+      "user": "Goal: Stack the green block on the red block at the center of the table. Leave both released. OBJ red/green. TARGET center/red/green. Use the other block as support or center. No simultaneous motion of support. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. pre and grasp depth are approach-axis standoffs (depth<pre); press depth down. transport/place xyz are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ pre 0.025..0.16 default 0.08 depth -0.015..0.035 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ pre 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local xyz +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m).\nAll prior attempts failed. moves=[index,return]; true does not prove success. Links=[producer,consumer,fact]. Keep working actions. Return JSON only {\"program\":[...],\"reason\":\"brief\"}. Build the corrected full sequence (1..9 items). An integer copies one zero-based current step. A string writes a complete new skill command including any changed numeric arguments. Omit indices to delete, reorder to move. Correct all conflicts.\n{\"previous\":[],\"current\":{\"0\":\"grasp left green & grasp right red\",\"1\":\"place right red center\",\"2\":\"place left green red\"},\"evidence\":{\"success\":false,\"exception\":null,\"statement\":null,\"moves\":[[0,true],[1,false]],\"expected\":\"holding named object -> at target and release\",\"RGB_heuristics_unconfirmed\":{\"no_change\":0.7,\"drift\":0.0},\"alarm\":true,\"head_RGB_before_after_step\":1,\"image_plane_only\":{\"index\":1,\"left_wrist_dy\":0.0,\"tracked\":13,\"green\":{\"target_dy\":0.0,\"finger_dy\":0.0,\"relative_dy\":0.0},\"red\":{\"target_dy\":0.0,\"finger_dy\":0.0,\"relative_dy\":0.0},\"right_dy\":null},\"visual_contract\":[{\"step\":1,\"arm\":\"right\",\"object\":\"red\",\"expected\":\"object reaches support and remains after opening\",\"observed\":[\"visible; contact unknown\"],\"confidence\":\"low\",\"flag\":false}],\"caution\":\"RGB hypotheses only; no depth/contact. Color proxies may be wrong.\",\"motion_stop\":1,\"warning\":\"Later commands unverified. Check upstream grasp and approach, not only endpoint.\",\"prior\":[\"failed\"],\"issues\":[],\"risks\":[[2,\"shared_zone\",\"right\",1]],\"links\":[[0,1,\"order:right\"],[0,1,\"held:red\"],[0,2,\"order:left\"],[0,2,\"held:green\"],[1,2,\"support:red\"]],\"arms\":{\"initial_image_side\":{\"red\":\"right\",\"green\":\"left\"},\"possible_crossings\":[],\"halted_groups\":[[[\"right\",\"place\",\"red\"]]],\"rule\":\"Initial side is a hint only. Reassign all dependent steps coherently. Optional JSON swap_arms:true flips all arm tags after edits; offsets unchanged.\"},\"runs\":[[\"ran\",\"halt\",\"unseen\"]],\"guard\":\"Keep supported segments unless causally implicated. ran=effect unknown. Do not repeat a halted prefix; upstream edits allowed.\",\"avoid\":[\"place right red center\"],\"upstream_hypotheses\":[[0,\"left\",\"unstable acquisition\"],[0,\"right\",\"unstable acquisition\"]]},\"remaining\":2}",
+      "images": [
+        {
+          "source": "initial/action_001_before_cam_head.png",
+          "rgb": "rgb/343c0ba5ee5342d9524c4113fea8d11ebeb38053a1fc93be2793858f3e717d22.png"
+        },
+        {
+          "source": "initial/action_001_after_cam_head.png",
+          "rgb": "rgb/343c0ba5ee5342d9524c4113fea8d11ebeb38053a1fc93be2793858f3e717d22.png"
+        }
+      ],
+      "response": "{\"program\":[\"grasp left green pre=0.1 depth=0.01 & grasp right red pre=0.1 depth=0.01\",\"lift left z=0.08 & lift right z=0.08\",\"place_relative right red center\",\"retreat right\",\"place_relative left green red\"],\"reason\":\"Revise both acquisitions, lift clear of the table, release red at center, and clear the right hand before stacking and releasing green.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left green pre=0.1 depth=0.01 & grasp right red pre=0.1 depth=0.01'))\n    self.move(self.skill('lift left z=0.08 & lift right z=0.08'))\n    self.move(self.skill('place_relative right red center'))\n    self.move(self.skill('retreat right'))\n    self.move(self.skill('place_relative left green red'))\n",
+      "outcome": {
+        "task_success": false,
+        "failure_category": "task_failure",
+        "plan_failure_index": null
+      },
+      "reset_sha256": {
+        "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+        "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+        "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left green pre=0.1 depth=0.01 & grasp right red pre=0.1 depth=0.01'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591892.3181849,
+          "finished_at_unix": 1797591893.3556106,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('lift left z=0.08 & lift right z=0.08'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591893.3556387,
+          "finished_at_unix": 1797591894.1665795,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 2,
+          "action": "self.move(self.skill('place_relative right red center'))",
+          "before": {
+            "cam_head": "action_002_before_cam_head.png",
+            "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_002_after_cam_head.png",
+            "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591894.1666079,
+          "finished_at_unix": 1797591894.8878984,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 3,
+          "action": "self.move(self.skill('retreat right'))",
+          "before": {
+            "cam_head": "action_003_before_cam_head.png",
+            "cam_left_wrist": "action_003_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_003_after_cam_head.png",
+            "cam_left_wrist": "action_003_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591894.8879213,
+          "finished_at_unix": 1797591895.6149771,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 4,
+          "action": "self.move(self.skill('place_relative left green red'))",
+          "before": {
+            "cam_head": "action_004_before_cam_head.png",
+            "cam_left_wrist": "action_004_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_004_after_cam_head.png",
+            "cam_left_wrist": "action_004_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591895.6149948,
+          "finished_at_unix": 1797591896.3502731,
+          "move_returned": true,
+          "plan_success": true
+        }
+      ],
+      "feedback": {
+        "success": false,
+        "exception": null,
+        "statement": null,
+        "moves": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            false
+          ]
+        ],
+        "expected": "holding named object -> at target and release",
+        "RGB_heuristics_unconfirmed": {
+          "no_change": 0.7,
+          "drift": 0.0
+        },
+        "alarm": true,
+        "head_RGB_before_after_step": 1,
+        "image_plane_only": {
+          "index": 1,
+          "left_wrist_dy": 0.0,
+          "tracked": 13,
+          "green": {
+            "target_dy": 0.0,
+            "finger_dy": 0.0,
+            "relative_dy": 0.0
+          },
+          "red": {
+            "target_dy": 0.0,
+            "finger_dy": 0.0,
+            "relative_dy": 0.0
+          },
+          "right_dy": null
+        },
+        "visual_contract": [
+          {
+            "step": 1,
+            "arm": "right",
+            "object": "red",
+            "expected": "object reaches support and remains after opening",
+            "observed": [
+              "visible; contact unknown"
+            ],
+            "confidence": "low",
+            "flag": false
+          }
+        ],
+        "caution": "RGB hypotheses only; no depth/contact. Color proxies may be wrong.",
+        "motion_stop": 1,
+        "warning": "Later commands unverified. Check upstream grasp and approach, not only endpoint.",
+        "prior": [
+          "failed"
+        ],
+        "issues": [],
+        "risks": [
+          [
+            2,
+            "shared_zone",
+            "right",
+            1
+          ]
+        ],
+        "links": [
+          [
+            0,
+            1,
+            "order:right"
+          ],
+          [
+            0,
+            1,
+            "held:red"
+          ],
+          [
+            0,
+            2,
+            "order:left"
+          ],
+          [
+            0,
+            2,
+            "held:green"
+          ],
+          [
+            1,
+            2,
+            "support:red"
+          ]
+        ],
+        "arms": {
+          "initial_image_side": {
+            "red": "right",
+            "green": "left"
+          },
+          "possible_crossings": [],
+          "halted_groups": [
+            [
+              [
+                "right",
+                "place",
+                "red"
+              ]
+            ]
+          ],
+          "rule": "Initial side is a hint only. Reassign all dependent steps coherently. Optional JSON swap_arms:true flips all arm tags after edits; offsets unchanged."
+        },
+        "runs": [
+          [
+            "ran",
+            "halt",
+            "unseen"
+          ]
+        ],
+        "guard": "Keep supported segments unless causally implicated. ran=effect unknown. Do not repeat a halted prefix; upstream edits allowed.",
+        "avoid": [
+          "place right red center"
+        ],
+        "upstream_hypotheses": [
+          [
+            0,
+            "left",
+            "unstable acquisition"
+          ],
+          [
+            0,
+            "right",
+            "unstable acquisition"
+          ]
+        ]
+      },
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 2,
+          "completed": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "release_returned": true
+        },
+        {
+          "step": 3,
+          "completed": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 4,
+          "completed": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "release_returned": true
+        }
+      ],
+      "ledger": [
+        {
+          "steps": [
+            "grasp left green & grasp right red",
+            "place right red center",
+            "place left green red"
+          ],
+          "states": [
+            "ran",
+            "halt",
+            "unseen"
+          ],
+          "stop": 1
+        }
+      ],
+      "diff": "--- \n+++ \n@@ -1,4 +1,6 @@\n def play_once(self):\n-    self.move(self.skill('grasp left green & grasp right red'))\n-    self.move(self.skill('place right red center'))\n-    self.move(self.skill('place left green red'))\n+    self.move(self.skill('grasp left green pre=0.1 depth=0.01 & grasp right red pre=0.1 depth=0.01'))\n+    self.move(self.skill('lift left z=0.08 & lift right z=0.08'))\n+    self.move(self.skill('place_relative right red center'))\n+    self.move(self.skill('retreat right'))\n+    self.move(self.skill('place_relative left green red'))\n"
+    },
+    "P2_3": {
+      "scope": {
+        "method": "P2",
+        "shared_initial": false,
+        "extended": true,
+        "visual": true,
+        "images": 2,
+        "chars": 5116,
+        "prompt_hash": "876a079411cc1f40dbd8b82420d4d16f02145d3c70b680a2140d238085c09979"
+      },
+      "user": "Goal: Stack the green block on the red block at the center of the table. Leave both released. OBJ red/green. TARGET center/red/green. Use the other block as support or center. No simultaneous motion of support. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. pre and grasp depth are approach-axis standoffs (depth<pre); press depth down. transport/place xyz are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ pre 0.025..0.16 default 0.08 depth -0.015..0.035 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ pre 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 z -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local xyz +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m).\nAll prior attempts failed. moves=[index,return]; true does not prove success. Links=[producer,consumer,fact]. Keep working actions. Return JSON only {\"program\":[...],\"reason\":\"brief\"}. Build the corrected full sequence (1..9 items). An integer copies one zero-based current step. A string writes a complete new skill command including any changed numeric arguments. Omit indices to delete, reorder to move. Correct all conflicts.\n{\"previous\":[[\"grasp left green & grasp right red\",\"place right red center\",\"place left green red\"]],\"current\":{\"0\":\"grasp left green pre=0.1 depth=0.01 & grasp right red pre=0.1 depth=0.01\",\"1\":\"lift left z=0.08 & lift right z=0.08\",\"2\":\"place_relative right red center\",\"3\":\"retreat right\",\"4\":\"place_relative left green red\"},\"evidence\":{\"success\":false,\"exception\":null,\"statement\":null,\"moves\":[[0,true],[1,true],[2,true],[3,true],[4,true]],\"head_RGB_before_after_step\":4,\"visual_contract\":[{\"step\":4,\"arm\":\"left\",\"object\":\"green\",\"expected\":\"object reaches support and remains after opening\",\"observed\":[\"projected left of support\"],\"confidence\":\"medium\",\"flag\":true}],\"caution\":\"RGB hypotheses only; no depth/contact. Color proxies may be wrong.\",\"prior\":[\"failed\",\"failed\"],\"issues\":[],\"risks\":[],\"links\":[[0,1,\"order:left\"],[0,1,\"held:green\"],[0,1,\"order:right\"],[0,1,\"held:red\"],[1,2,\"order:right\"],[0,2,\"held:red\"],[2,3,\"order:right\"],[1,4,\"order:left\"],[0,4,\"held:green\"],[2,4,\"support:red\"]],\"arms\":{\"initial_image_side\":{\"red\":\"right\",\"green\":\"left\"},\"possible_crossings\":[],\"halted_groups\":[[[\"right\",\"place\",\"red\"]]],\"rule\":\"Initial side is a hint only. Reassign all dependent steps coherently. Optional JSON swap_arms:true flips all arm tags after edits; offsets unchanged.\"},\"runs\":[[\"ran\",\"halt\",\"unseen\"],[\"ran\",\"supported\",\"ran\",\"supported\",\"suspect\"]],\"guard\":\"Keep supported segments unless causally implicated. ran=effect unknown. Do not repeat a halted prefix; upstream edits allowed.\",\"avoid\":[\"place right red center\"],\"upstream_hypotheses\":[[0,\"left\",\"unstable acquisition\"],[0,\"right\",\"unstable acquisition\"],[2,\"right\",\"support moved\"],[1,\"left\",\"unstable lift\"]]},\"remaining\":1}",
+      "images": [
+        {
+          "source": "P2_2/action_004_before_cam_head.png",
+          "rgb": "rgb/7ae8a04c8f6767878fc5b5195f6bc569a10df23749fd0057bd09c4a712d995fe.png"
+        },
+        {
+          "source": "P2_2/action_004_after_cam_head.png",
+          "rgb": "rgb/4ea339c04419dfa8d9b0931ed98b527475ede29fa4cacd2ef9aedf154a3864f1.png"
+        }
+      ],
+      "response": "{\"program\":[0,1,2,3,\"place_relative left green red x=0.025\"],\"reason\":\"Keep the supported acquisition, lift, and red placement. Adjust the final placement toward the support with a small target-local X offset; the image suggests lateral misalignment, though it does not establish metric direction.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left green pre=0.1 depth=0.01 & grasp right red pre=0.1 depth=0.01'))\n    self.move(self.skill('lift left z=0.08 & lift right z=0.08'))\n    self.move(self.skill('place_relative right red center'))\n    self.move(self.skill('retreat right'))\n    self.move(self.skill('place_relative left green red x=0.025'))\n",
+      "outcome": {
+        "task_success": false,
+        "failure_category": "task_failure",
+        "plan_failure_index": null
+      },
+      "reset_sha256": {
+        "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+        "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+        "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left green pre=0.1 depth=0.01 & grasp right red pre=0.1 depth=0.01'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591928.2877183,
+          "finished_at_unix": 1797591929.388962,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('lift left z=0.08 & lift right z=0.08'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591929.3889866,
+          "finished_at_unix": 1797591930.1122527,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 2,
+          "action": "self.move(self.skill('place_relative right red center'))",
+          "before": {
+            "cam_head": "action_002_before_cam_head.png",
+            "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_002_after_cam_head.png",
+            "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591930.1122706,
+          "finished_at_unix": 1797591930.845494,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 3,
+          "action": "self.move(self.skill('retreat right'))",
+          "before": {
+            "cam_head": "action_003_before_cam_head.png",
+            "cam_left_wrist": "action_003_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_003_after_cam_head.png",
+            "cam_left_wrist": "action_003_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591930.8455083,
+          "finished_at_unix": 1797591931.5700645,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 4,
+          "action": "self.move(self.skill('place_relative left green red x=0.025'))",
+          "before": {
+            "cam_head": "action_004_before_cam_head.png",
+            "cam_left_wrist": "action_004_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_004_after_cam_head.png",
+            "cam_left_wrist": "action_004_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591931.570088,
+          "finished_at_unix": 1797591932.2990491,
+          "move_returned": true,
+          "plan_success": true
+        }
+      ],
+      "feedback": {
+        "success": false,
+        "exception": null,
+        "statement": null,
+        "moves": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            true
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            4,
+            true
+          ]
+        ],
+        "head_RGB_before_after_step": 4,
+        "visual_contract": [
+          {
+            "step": 4,
+            "arm": "left",
+            "object": "green",
+            "expected": "object reaches support and remains after opening",
+            "observed": [
+              "projected left of support"
+            ],
+            "confidence": "medium",
+            "flag": true
+          }
+        ],
+        "caution": "RGB hypotheses only; no depth/contact. Color proxies may be wrong.",
+        "prior": [
+          "failed",
+          "failed"
+        ],
+        "issues": [],
+        "risks": [],
+        "links": [
+          [
+            0,
+            1,
+            "order:left"
+          ],
+          [
+            0,
+            1,
+            "held:green"
+          ],
+          [
+            0,
+            1,
+            "order:right"
+          ],
+          [
+            0,
+            1,
+            "held:red"
+          ],
+          [
+            1,
+            2,
+            "order:right"
+          ],
+          [
+            0,
+            2,
+            "held:red"
+          ],
+          [
+            2,
+            3,
+            "order:right"
+          ],
+          [
+            1,
+            4,
+            "order:left"
+          ],
+          [
+            0,
+            4,
+            "held:green"
+          ],
+          [
+            2,
+            4,
+            "support:red"
+          ]
+        ],
+        "arms": {
+          "initial_image_side": {
+            "red": "right",
+            "green": "left"
+          },
+          "possible_crossings": [],
+          "halted_groups": [
+            [
+              [
+                "right",
+                "place",
+                "red"
+              ]
+            ]
+          ],
+          "rule": "Initial side is a hint only. Reassign all dependent steps coherently. Optional JSON swap_arms:true flips all arm tags after edits; offsets unchanged."
+        },
+        "runs": [
+          [
+            "ran",
+            "halt",
+            "unseen"
+          ],
+          [
+            "ran",
+            "supported",
+            "ran",
+            "supported",
+            "suspect"
+          ]
+        ],
+        "guard": "Keep supported segments unless causally implicated. ran=effect unknown. Do not repeat a halted prefix; upstream edits allowed.",
+        "avoid": [
+          "place right red center"
+        ],
+        "upstream_hypotheses": [
+          [
+            0,
+            "left",
+            "unstable acquisition"
+          ],
+          [
+            0,
+            "right",
+            "unstable acquisition"
+          ],
+          [
+            2,
+            "right",
+            "support moved"
+          ],
+          [
+            1,
+            "left",
+            "unstable lift"
+          ]
+        ]
+      },
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 2,
+          "completed": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "release_returned": true
+        },
+        {
+          "step": 3,
+          "completed": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 4,
+          "completed": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "release_returned": true
+        }
+      ],
+      "ledger": [
+        {
+          "steps": [
+            "grasp left green & grasp right red",
+            "place right red center",
+            "place left green red"
+          ],
+          "states": [
+            "ran",
+            "halt",
+            "unseen"
+          ],
+          "stop": 1
+        },
+        {
+          "steps": [
+            "grasp left green pre=0.1 depth=0.01 & grasp right red pre=0.1 depth=0.01",
+            "lift left z=0.08 & lift right z=0.08",
+            "place_relative right red center",
+            "retreat right",
+            "place_relative left green red"
+          ],
+          "states": [
+            "ran",
+            "supported",
+            "ran",
+            "supported",
+            "suspect"
+          ],
+          "stop": null
+        }
+      ],
+      "diff": "--- \n+++ \n@@ -3,4 +3,4 @@\n     self.move(self.skill('lift left z=0.08 & lift right z=0.08'))\n     self.move(self.skill('place_relative right red center'))\n     self.move(self.skill('retreat right'))\n-    self.move(self.skill('place_relative left green red'))\n+    self.move(self.skill('place_relative left green red x=0.025'))\n"
+    },
+    "P3Blind_2": {
+      "scope": {
+        "method": "P3Blind",
+        "shared_initial": false,
+        "extended": true,
+        "visual": false,
+        "images": 0,
+        "chars": 4682,
+        "prompt_hash": "f95f4372c846b55a0a6f8d42f673e608f53590af680dd4291d768fde2e8cef3e"
+      },
+      "user": "Goal: Stack the green block on the red block at the center of the table. Leave both released. OBJ red/green. TARGET center/red/green. Use the other block as support or center. No simultaneous motion of support. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. Grasp insertion (m): positive advances past nominal, negative stops short. Travel=approach_distance+insertion>0. Press depth down. transport/place x,y,height_offset are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ approach_distance 0.025..0.16 default 0.08 insertion -0.035..0.015 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ approach_distance 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 height_offset -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 height_offset -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local x,y,height_offset +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m).\nAll prior attempts failed. moves=[index,return]; true does not prove success. Links=[producer,consumer,fact]. Keep working actions. Return JSON only {\"program\":[...],\"reason\":\"brief\"}. Build the corrected full sequence (1..9 items). An integer copies one zero-based current step. A string writes a complete new skill command including any changed numeric arguments. Omit indices to delete, reorder to move. Correct all conflicts.\n{\"previous\":[],\"current\":{\"0\":\"grasp left green & grasp right red\",\"1\":\"place right red center\",\"2\":\"place left green red\"},\"evidence\":{\"success\":false,\"exception\":null,\"statement\":null,\"moves\":[[0,true],[1,false]],\"motion_stop\":1,\"warning\":\"Later commands unverified. Check upstream grasp and approach, not only endpoint.\",\"prior\":[\"failed\"],\"issues\":[],\"risks\":[[2,\"shared_zone\",\"right\",1]],\"links\":[[0,1,\"order:right\"],[0,1,\"held:red\"],[0,2,\"order:left\"],[0,2,\"held:green\"],[1,2,\"support:red\"]],\"arms\":{\"halted_groups\":[[[\"right\",\"place\",\"red\"]]],\"rule\":\"Initial side is a hint only. Reassign all dependent steps coherently. Optional JSON swap_arms:true flips all arm tags after edits; offsets unchanged.\"},\"runs\":[[\"ran\",\"halt\",\"unseen\"]],\"guard\":\"Keep supported segments unless causally implicated. ran=effect unknown. Do not repeat a halted prefix; upstream edits allowed.\",\"avoid\":[\"place right red center\"],\"upstream_hypotheses\":[[0,\"left\",\"unstable acquisition\"],[0,\"right\",\"unstable acquisition\"]],\"native_stage\":{\"step\":1,\"completed\":[],\"status\":\"halt\",\"failed_group\":[\"right.approach\"],\"release_returned\":false}},\"remaining\":2}",
+      "images": [],
+      "response": "{\"program\":[\"grasp left green approach_distance=0.1 insertion=0.005 & grasp right red approach_distance=0.1 insertion=0.005\",\"lift left z=0.1 & lift right z=0.1\",\"place_relative right red center clearance=0.1\",\"retreat right z=0.12\",2],\"reason\":\"Adjust both acquisitions and lift clear before transfer. Place and release red at center, then clear the right hand before stacking and releasing green.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left green pre=0.1 depth=-0.005 & grasp right red pre=0.1 depth=-0.005'))\n    self.move(self.skill('lift left & lift right'))\n    self.move(self.skill('place_relative right red center clearance=0.1'))\n    self.move(self.skill('retreat right z=0.12'))\n    self.move(self.skill('place left green red'))\n",
+      "outcome": {
+        "task_success": false,
+        "failure_category": "task_failure",
+        "plan_failure_index": null
+      },
+      "reset_sha256": {
+        "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+        "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+        "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left green pre=0.1 depth=-0.005 & grasp right red pre=0.1 depth=-0.005'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591970.2934222,
+          "finished_at_unix": 1797591971.3812442,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('lift left & lift right'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591971.381269,
+          "finished_at_unix": 1797591971.8748944,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 2,
+          "action": "self.move(self.skill('place_relative right red center clearance=0.1'))",
+          "before": {
+            "cam_head": "action_002_before_cam_head.png",
+            "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_002_after_cam_head.png",
+            "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591971.8749094,
+          "finished_at_unix": 1797591972.6761863,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 3,
+          "action": "self.move(self.skill('retreat right z=0.12'))",
+          "before": {
+            "cam_head": "action_003_before_cam_head.png",
+            "cam_left_wrist": "action_003_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_003_after_cam_head.png",
+            "cam_left_wrist": "action_003_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591972.6761997,
+          "finished_at_unix": 1797591973.3920078,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 4,
+          "action": "self.move(self.skill('place left green red'))",
+          "before": {
+            "cam_head": "action_004_before_cam_head.png",
+            "cam_left_wrist": "action_004_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_004_after_cam_head.png",
+            "cam_left_wrist": "action_004_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797591973.392024,
+          "finished_at_unix": 1797591974.4499445,
+          "move_returned": true,
+          "plan_success": true
+        }
+      ],
+      "feedback": {
+        "success": false,
+        "exception": null,
+        "statement": null,
+        "moves": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            false
+          ]
+        ],
+        "motion_stop": 1,
+        "warning": "Later commands unverified. Check upstream grasp and approach, not only endpoint.",
+        "prior": [
+          "failed"
+        ],
+        "issues": [],
+        "risks": [
+          [
+            2,
+            "shared_zone",
+            "right",
+            1
+          ]
+        ],
+        "links": [
+          [
+            0,
+            1,
+            "order:right"
+          ],
+          [
+            0,
+            1,
+            "held:red"
+          ],
+          [
+            0,
+            2,
+            "order:left"
+          ],
+          [
+            0,
+            2,
+            "held:green"
+          ],
+          [
+            1,
+            2,
+            "support:red"
+          ]
+        ],
+        "arms": {
+          "halted_groups": [
+            [
+              [
+                "right",
+                "place",
+                "red"
+              ]
+            ]
+          ],
+          "rule": "Initial side is a hint only. Reassign all dependent steps coherently. Optional JSON swap_arms:true flips all arm tags after edits; offsets unchanged."
+        },
+        "runs": [
+          [
+            "ran",
+            "halt",
+            "unseen"
+          ]
+        ],
+        "guard": "Keep supported segments unless causally implicated. ran=effect unknown. Do not repeat a halted prefix; upstream edits allowed.",
+        "avoid": [
+          "place right red center"
+        ],
+        "upstream_hypotheses": [
+          [
+            0,
+            "left",
+            "unstable acquisition"
+          ],
+          [
+            0,
+            "right",
+            "unstable acquisition"
+          ]
+        ],
+        "native_stage": {
+          "step": 1,
+          "completed": [],
+          "status": "halt",
+          "failed_group": [
+            "right.approach"
+          ],
+          "release_returned": false
+        }
+      },
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 2,
+          "completed": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "release_returned": true
+        },
+        {
+          "step": 3,
+          "completed": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 4,
+          "completed": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "release_returned": true
+        }
+      ],
+      "ledger": [
+        {
+          "steps": [
+            "grasp left green & grasp right red",
+            "place right red center",
+            "place left green red"
+          ],
+          "states": [
+            "ran",
+            "halt",
+            "unseen"
+          ],
+          "stop": 1
+        }
+      ],
+      "diff": "--- \n+++ \n@@ -1,4 +1,6 @@\n def play_once(self):\n-    self.move(self.skill('grasp left green & grasp right red'))\n-    self.move(self.skill('place right red center'))\n+    self.move(self.skill('grasp left green pre=0.1 depth=-0.005 & grasp right red pre=0.1 depth=-0.005'))\n+    self.move(self.skill('lift left & lift right'))\n+    self.move(self.skill('place_relative right red center clearance=0.1'))\n+    self.move(self.skill('retreat right z=0.12'))\n     self.move(self.skill('place left green red'))\n"
+    },
+    "P3Blind_3": {
+      "scope": {
+        "method": "P3Blind",
+        "shared_initial": false,
+        "extended": true,
+        "visual": false,
+        "images": 0,
+        "chars": 4998,
+        "prompt_hash": "406023e7b38f3756733c2aa641f912183f46e678fb0e74d26349b6d8967b71e9"
+      },
+      "user": "Goal: Stack the green block on the red block at the center of the table. Leave both released. OBJ red/green. TARGET center/red/green. Use the other block as support or center. No simultaneous motion of support. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. Grasp insertion (m): positive advances past nominal, negative stops short. Travel=approach_distance+insertion>0. Press depth down. transport/place x,y,height_offset are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ approach_distance 0.025..0.16 default 0.08 insertion -0.035..0.015 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ approach_distance 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 height_offset -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 height_offset -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local x,y,height_offset +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m).\nAll prior attempts failed. moves=[index,return]; true does not prove success. Links=[producer,consumer,fact]. Keep working actions. Return JSON only {\"program\":[...],\"reason\":\"brief\"}. Build the corrected full sequence (1..9 items). An integer copies one zero-based current step. A string writes a complete new skill command including any changed numeric arguments. Omit indices to delete, reorder to move. Correct all conflicts.\n{\"previous\":[[\"grasp left green & grasp right red\",\"place right red center\",\"place left green red\"]],\"current\":{\"0\":\"grasp left green approach_distance=0.1 insertion=0.005 & grasp right red approach_distance=0.1 insertion=0.005\",\"1\":\"lift left & lift right\",\"2\":\"place_relative right red center clearance=0.1\",\"3\":\"retreat right z=0.12\",\"4\":\"place left green red\"},\"evidence\":{\"success\":false,\"exception\":null,\"statement\":null,\"moves\":[[0,true],[1,true],[2,true],[3,true],[4,true]],\"prior\":[\"failed\",\"failed\"],\"issues\":[],\"risks\":[],\"links\":[[0,1,\"order:left\"],[0,1,\"held:green\"],[0,1,\"order:right\"],[0,1,\"held:red\"],[1,2,\"order:right\"],[0,2,\"held:red\"],[2,3,\"order:right\"],[1,4,\"order:left\"],[0,4,\"held:green\"],[2,4,\"support:red\"]],\"arms\":{\"halted_groups\":[[[\"right\",\"place\",\"red\"]]],\"rule\":\"Initial side is a hint only. Reassign all dependent steps coherently. Optional JSON swap_arms:true flips all arm tags after edits; offsets unchanged.\"},\"runs\":[[\"ran\",\"halt\",\"unseen\"],[\"ran\",\"ran\",\"ran\",\"ran\",\"ran\"]],\"guard\":\"Keep supported segments unless causally implicated. ran=effect unknown. Do not repeat a halted prefix; upstream edits allowed.\",\"avoid\":[\"place right red center\"],\"last_insertion_delta_m_step_arm_value\":[[0,\"left\",0.005],[0,\"right\",0.005]],\"workspace\":{\"possible_interference\":[{\"producer\":3,\"consumer\":4,\"arm\":\"right\",\"reference\":\"red\",\"last_motion\":\"vertical only\"}],\"confidence\":\"uncertain; no collision measurement\"}},\"remaining\":1}",
+      "images": [],
+      "response": "{\"program\":[0,1,2,\"retreat_relative right red distance=0.12 z=0.1\",4],\"reason\":\"Preserve the grasp, lift, and placement sequence; replace the vertical-only retreat with lateral clearance from the red block before stacking green.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left green pre=0.1 depth=-0.005 & grasp right red pre=0.1 depth=-0.005'))\n    self.move(self.skill('lift left & lift right'))\n    self.move(self.skill('place_relative right red center clearance=0.1'))\n    self.move(self.skill('retreat_relative right red distance=0.12 z=0.1'))\n    self.move(self.skill('place left green red'))\n",
+      "outcome": {
+        "task_success": false,
+        "failure_category": "task_failure",
+        "plan_failure_index": null
+      },
+      "reset_sha256": {
+        "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+        "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+        "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left green pre=0.1 depth=-0.005 & grasp right red pre=0.1 depth=-0.005'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592003.258016,
+          "finished_at_unix": 1797592004.1776154,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('lift left & lift right'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592004.1776338,
+          "finished_at_unix": 1797592004.8636122,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 2,
+          "action": "self.move(self.skill('place_relative right red center clearance=0.1'))",
+          "before": {
+            "cam_head": "action_002_before_cam_head.png",
+            "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_002_after_cam_head.png",
+            "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592004.8636267,
+          "finished_at_unix": 1797592005.5812,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 3,
+          "action": "self.move(self.skill('retreat_relative right red distance=0.12 z=0.1'))",
+          "before": {
+            "cam_head": "action_003_before_cam_head.png",
+            "cam_left_wrist": "action_003_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_003_after_cam_head.png",
+            "cam_left_wrist": "action_003_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592005.5812306,
+          "finished_at_unix": 1797592006.291072,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 4,
+          "action": "self.move(self.skill('place left green red'))",
+          "before": {
+            "cam_head": "action_004_before_cam_head.png",
+            "cam_left_wrist": "action_004_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_004_after_cam_head.png",
+            "cam_left_wrist": "action_004_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592006.2910843,
+          "finished_at_unix": 1797592007.1555607,
+          "move_returned": true,
+          "plan_success": true
+        }
+      ],
+      "feedback": {
+        "success": false,
+        "exception": null,
+        "statement": null,
+        "moves": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            true
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            4,
+            true
+          ]
+        ],
+        "prior": [
+          "failed",
+          "failed"
+        ],
+        "issues": [],
+        "risks": [],
+        "links": [
+          [
+            0,
+            1,
+            "order:left"
+          ],
+          [
+            0,
+            1,
+            "held:green"
+          ],
+          [
+            0,
+            1,
+            "order:right"
+          ],
+          [
+            0,
+            1,
+            "held:red"
+          ],
+          [
+            1,
+            2,
+            "order:right"
+          ],
+          [
+            0,
+            2,
+            "held:red"
+          ],
+          [
+            2,
+            3,
+            "order:right"
+          ],
+          [
+            1,
+            4,
+            "order:left"
+          ],
+          [
+            0,
+            4,
+            "held:green"
+          ],
+          [
+            2,
+            4,
+            "support:red"
+          ]
+        ],
+        "arms": {
+          "halted_groups": [
+            [
+              [
+                "right",
+                "place",
+                "red"
+              ]
+            ]
+          ],
+          "rule": "Initial side is a hint only. Reassign all dependent steps coherently. Optional JSON swap_arms:true flips all arm tags after edits; offsets unchanged."
+        },
+        "runs": [
+          [
+            "ran",
+            "halt",
+            "unseen"
+          ],
+          [
+            "ran",
+            "ran",
+            "ran",
+            "ran",
+            "ran"
+          ]
+        ],
+        "guard": "Keep supported segments unless causally implicated. ran=effect unknown. Do not repeat a halted prefix; upstream edits allowed.",
+        "avoid": [
+          "place right red center"
+        ],
+        "last_insertion_delta_m_step_arm_value": [
+          [
+            0,
+            "left",
+            0.005
+          ],
+          [
+            0,
+            "right",
+            0.005
+          ]
+        ],
+        "workspace": {
+          "possible_interference": [
+            {
+              "producer": 3,
+              "consumer": 4,
+              "arm": "right",
+              "reference": "red",
+              "last_motion": "vertical only"
+            }
+          ],
+          "confidence": "uncertain; no collision measurement"
+        }
+      },
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 2,
+          "completed": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "release_returned": true
+        },
+        {
+          "step": 3,
+          "completed": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 4,
+          "completed": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "release_returned": true
+        }
+      ],
+      "ledger": [
+        {
+          "steps": [
+            "grasp left green & grasp right red",
+            "place right red center",
+            "place left green red"
+          ],
+          "states": [
+            "ran",
+            "halt",
+            "unseen"
+          ],
+          "stop": 1
+        },
+        {
+          "steps": [
+            "grasp left green pre=0.1 depth=-0.005 & grasp right red pre=0.1 depth=-0.005",
+            "lift left & lift right",
+            "place_relative right red center clearance=0.1",
+            "retreat right z=0.12",
+            "place left green red"
+          ],
+          "states": [
+            "ran",
+            "ran",
+            "ran",
+            "ran",
+            "ran"
+          ],
+          "stop": null
+        }
+      ],
+      "diff": "--- \n+++ \n@@ -2,5 +2,5 @@\n     self.move(self.skill('grasp left green pre=0.1 depth=-0.005 & grasp right red pre=0.1 depth=-0.005'))\n     self.move(self.skill('lift left & lift right'))\n     self.move(self.skill('place_relative right red center clearance=0.1'))\n-    self.move(self.skill('retreat right z=0.12'))\n+    self.move(self.skill('retreat_relative right red distance=0.12 z=0.1'))\n     self.move(self.skill('place left green red'))\n"
+    },
+    "P3_2": {
+      "scope": {
+        "method": "P3",
+        "shared_initial": false,
+        "extended": true,
+        "visual": true,
+        "images": 2,
+        "chars": 5147,
+        "prompt_hash": "5e90845eaaa5d9ea6dddf1c9f4ffcb67b086041c2917a3a2b9a2570d9dfe6541"
+      },
+      "user": "Goal: Stack the green block on the red block at the center of the table. Leave both released. OBJ red/green. TARGET center/red/green. Use the other block as support or center. No simultaneous motion of support. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. Grasp insertion (m): positive advances past nominal, negative stops short. Travel=approach_distance+insertion>0. Press depth down. transport/place x,y,height_offset are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ approach_distance 0.025..0.16 default 0.08 insertion -0.035..0.015 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ approach_distance 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 height_offset -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 height_offset -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local x,y,height_offset +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m).\nAll prior attempts failed. moves=[index,return]; true does not prove success. Links=[producer,consumer,fact]. Keep working actions. Return JSON only {\"program\":[...],\"reason\":\"brief\"}. Build the corrected full sequence (1..9 items). An integer copies one zero-based current step. A string writes a complete new skill command including any changed numeric arguments. Omit indices to delete, reorder to move. Correct all conflicts.\n{\"previous\":[],\"current\":{\"0\":\"grasp left green & grasp right red\",\"1\":\"place right red center\",\"2\":\"place left green red\"},\"evidence\":{\"success\":false,\"exception\":null,\"statement\":null,\"moves\":[[0,true],[1,false]],\"expected\":\"holding named object -> at target and release\",\"alarm\":false,\"head_RGB_before_after_step\":1,\"visual_contract\":[{\"step\":1,\"arm\":\"right\",\"object\":\"red\",\"expected\":\"object reaches support and remains after opening\",\"observed\":[\"unknown: motion incomplete\"],\"confidence\":\"low\",\"flag\":false}],\"caution\":\"Unknown visibility/coupling gives no side or contact diagnosis. Inspect RGB.\",\"motion_stop\":1,\"warning\":\"Later commands unverified. Check upstream grasp and approach, not only endpoint.\",\"prior\":[\"failed\"],\"issues\":[],\"risks\":[[2,\"shared_zone\",\"right\",1]],\"links\":[[0,1,\"order:right\"],[0,1,\"held:red\"],[0,2,\"order:left\"],[0,2,\"held:green\"],[1,2,\"support:red\"]],\"arms\":{\"initial_image_side\":{\"red\":\"right\",\"green\":\"left\"},\"possible_crossings\":[],\"halted_groups\":[[[\"right\",\"place\",\"red\"]]],\"rule\":\"Initial side is a hint only. Reassign all dependent steps coherently. Optional JSON swap_arms:true flips all arm tags after edits; offsets unchanged.\"},\"runs\":[[\"ran\",\"halt\",\"unseen\"]],\"guard\":\"Keep supported segments unless causally implicated. ran=effect unknown. Do not repeat a halted prefix; upstream edits allowed.\",\"avoid\":[\"place right red center\"],\"upstream_hypotheses\":[[0,\"left\",\"unstable acquisition\"],[0,\"right\",\"unstable acquisition\"]],\"native_stage\":{\"step\":1,\"completed\":[],\"status\":\"halt\",\"failed_group\":[\"right.approach\"],\"release_returned\":false}},\"remaining\":2}",
+      "images": [
+        {
+          "source": "initial/action_001_before_cam_head.png",
+          "rgb": "rgb/343c0ba5ee5342d9524c4113fea8d11ebeb38053a1fc93be2793858f3e717d22.png"
+        },
+        {
+          "source": "initial/action_001_after_cam_head.png",
+          "rgb": "rgb/343c0ba5ee5342d9524c4113fea8d11ebeb38053a1fc93be2793858f3e717d22.png"
+        }
+      ],
+      "response": "{\"program\":[0,\"lift left z=0.1 & lift right z=0.1\",\"place_relative right red center clearance=0.1\",\"retreat right z=0.1\",2],\"reason\":\"Lift both blocks clear before transfer, use a higher-clearance placement for red, and clear the right hand before stacking green on the stationary red block.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left green & grasp right red'))\n    self.move(self.skill('lift left & lift right'))\n    self.move(self.skill('place_relative right red center clearance=0.1'))\n    self.move(self.skill('retreat right'))\n    self.move(self.skill('place left green red'))\n",
+      "outcome": {
+        "task_success": false,
+        "failure_category": "task_failure",
+        "plan_failure_index": null
+      },
+      "reset_sha256": {
+        "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+        "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+        "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left green & grasp right red'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592038.2000327,
+          "finished_at_unix": 1797592039.1723876,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('lift left & lift right'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592039.172413,
+          "finished_at_unix": 1797592039.866511,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 2,
+          "action": "self.move(self.skill('place_relative right red center clearance=0.1'))",
+          "before": {
+            "cam_head": "action_002_before_cam_head.png",
+            "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_002_after_cam_head.png",
+            "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592039.8665242,
+          "finished_at_unix": 1797592040.5793,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 3,
+          "action": "self.move(self.skill('retreat right'))",
+          "before": {
+            "cam_head": "action_003_before_cam_head.png",
+            "cam_left_wrist": "action_003_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_003_after_cam_head.png",
+            "cam_left_wrist": "action_003_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592040.5793128,
+          "finished_at_unix": 1797592041.2935486,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 4,
+          "action": "self.move(self.skill('place left green red'))",
+          "before": {
+            "cam_head": "action_004_before_cam_head.png",
+            "cam_left_wrist": "action_004_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_004_after_cam_head.png",
+            "cam_left_wrist": "action_004_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592041.2935617,
+          "finished_at_unix": 1797592042.3497052,
+          "move_returned": true,
+          "plan_success": true
+        }
+      ],
+      "feedback": {
+        "success": false,
+        "exception": null,
+        "statement": null,
+        "moves": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            false
+          ]
+        ],
+        "expected": "holding named object -> at target and release",
+        "alarm": false,
+        "head_RGB_before_after_step": 1,
+        "visual_contract": [
+          {
+            "step": 1,
+            "arm": "right",
+            "object": "red",
+            "expected": "object reaches support and remains after opening",
+            "observed": [
+              "unknown: motion incomplete"
+            ],
+            "confidence": "low",
+            "flag": false
+          }
+        ],
+        "caution": "Unknown visibility/coupling gives no side or contact diagnosis. Inspect RGB.",
+        "motion_stop": 1,
+        "warning": "Later commands unverified. Check upstream grasp and approach, not only endpoint.",
+        "prior": [
+          "failed"
+        ],
+        "issues": [],
+        "risks": [
+          [
+            2,
+            "shared_zone",
+            "right",
+            1
+          ]
+        ],
+        "links": [
+          [
+            0,
+            1,
+            "order:right"
+          ],
+          [
+            0,
+            1,
+            "held:red"
+          ],
+          [
+            0,
+            2,
+            "order:left"
+          ],
+          [
+            0,
+            2,
+            "held:green"
+          ],
+          [
+            1,
+            2,
+            "support:red"
+          ]
+        ],
+        "arms": {
+          "initial_image_side": {
+            "red": "right",
+            "green": "left"
+          },
+          "possible_crossings": [],
+          "halted_groups": [
+            [
+              [
+                "right",
+                "place",
+                "red"
+              ]
+            ]
+          ],
+          "rule": "Initial side is a hint only. Reassign all dependent steps coherently. Optional JSON swap_arms:true flips all arm tags after edits; offsets unchanged."
+        },
+        "runs": [
+          [
+            "ran",
+            "halt",
+            "unseen"
+          ]
+        ],
+        "guard": "Keep supported segments unless causally implicated. ran=effect unknown. Do not repeat a halted prefix; upstream edits allowed.",
+        "avoid": [
+          "place right red center"
+        ],
+        "upstream_hypotheses": [
+          [
+            0,
+            "left",
+            "unstable acquisition"
+          ],
+          [
+            0,
+            "right",
+            "unstable acquisition"
+          ]
+        ],
+        "native_stage": {
+          "step": 1,
+          "completed": [],
+          "status": "halt",
+          "failed_group": [
+            "right.approach"
+          ],
+          "release_returned": false
+        }
+      },
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 2,
+          "completed": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "release_returned": true
+        },
+        {
+          "step": 3,
+          "completed": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 4,
+          "completed": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "release_returned": true
+        }
+      ],
+      "ledger": [
+        {
+          "steps": [
+            "grasp left green & grasp right red",
+            "place right red center",
+            "place left green red"
+          ],
+          "states": [
+            "ran",
+            "halt",
+            "unseen"
+          ],
+          "stop": 1
+        }
+      ],
+      "diff": "--- \n+++ \n@@ -1,4 +1,6 @@\n def play_once(self):\n     self.move(self.skill('grasp left green & grasp right red'))\n-    self.move(self.skill('place right red center'))\n+    self.move(self.skill('lift left & lift right'))\n+    self.move(self.skill('place_relative right red center clearance=0.1'))\n+    self.move(self.skill('retreat right'))\n     self.move(self.skill('place left green red'))\n"
+    },
+    "P3_3": {
+      "scope": {
+        "method": "P3",
+        "shared_initial": false,
+        "extended": true,
+        "visual": true,
+        "images": 2,
+        "chars": 5327,
+        "prompt_hash": "d5853e6531e4fd8119cb87bef8db9403ab26f0e423d1a52258c500d104eed0c6"
+      },
+      "user": "Goal: Stack the green block on the red block at the center of the table. Leave both released. OBJ red/green. TARGET center/red/green. Use the other block as support or center. No simultaneous motion of support. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. Grasp insertion (m): positive advances past nominal, negative stops short. Travel=approach_distance+insertion>0. Press depth down. transport/place x,y,height_offset are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\ngrasp ARM OBJ approach_distance 0.025..0.16 default 0.08 insertion -0.035..0.015 default 0 pos 0..0.25 default 0: free hand -> acquire object\napproach ARM OBJ approach_distance 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nlift ARM z 0.01..0.2 default 0.1: holding -> raise object\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\ntransport ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 height_offset -0.05..0.05 default 0: holding named object -> at target, keep grip\nplace ARM OBJ TARGET x -0.05..0.05 default 0 y -0.05..0.05 default 0 height_offset -0.05..0.05 default 0: holding named object -> at target and release\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nExtra skills, same arm/object rules. grasp_relative ARM OBJ accepts grasp fields plus object-local xyz each +/-.025 m and optional entry_x,entry_y +/-.04 m (only the approach point). hover / transport_relative / place_relative ARM OBJ TARGET accept target-local x,y,height_offset +/-.05 m, yaw +/-0.79 rad relative to held orientation, clearance 0..0.16 m (default .07), slope -1..1 (horizontal approach shift along target X per m height). Local XY uses reference heading, Z world up, offsets/yaw/slope default 0. hover stops above (positive clearance); transport_relative reaches target holding; place_relative releases. For staged release use transport_relative then open_gripper. Block reference means on top.\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m).\nAll prior attempts failed. moves=[index,return]; true does not prove success. Links=[producer,consumer,fact]. Keep working actions. Return JSON only {\"program\":[...],\"reason\":\"brief\"}. Build the corrected full sequence (1..9 items). An integer copies one zero-based current step. A string writes a complete new skill command including any changed numeric arguments. Omit indices to delete, reorder to move. Correct all conflicts.\n{\"previous\":[[\"grasp left green & grasp right red\",\"place right red center\",\"place left green red\"]],\"current\":{\"0\":\"grasp left green & grasp right red\",\"1\":\"lift left & lift right\",\"2\":\"place_relative right red center clearance=0.1\",\"3\":\"retreat right\",\"4\":\"place left green red\"},\"evidence\":{\"success\":false,\"exception\":null,\"statement\":null,\"moves\":[[0,true],[1,true],[2,true],[3,true],[4,true]],\"expected\":\"holding named object -> at target and release\",\"alarm\":false,\"head_RGB_before_after_step\":4,\"visual_contract\":[{\"step\":4,\"arm\":\"left\",\"object\":\"green\",\"expected\":\"object reaches support and remains after opening\",\"observed\":[\"unknown: occlusion or ambiguous color\"],\"confidence\":\"low\",\"flag\":false}],\"caution\":\"Unknown visibility/coupling gives no side or contact diagnosis. Inspect RGB.\",\"prior\":[\"failed\",\"failed\"],\"issues\":[],\"risks\":[],\"links\":[[0,1,\"order:left\"],[0,1,\"held:green\"],[0,1,\"order:right\"],[0,1,\"held:red\"],[1,2,\"order:right\"],[0,2,\"held:red\"],[2,3,\"order:right\"],[1,4,\"order:left\"],[0,4,\"held:green\"],[2,4,\"support:red\"]],\"arms\":{\"initial_image_side\":{\"red\":\"right\",\"green\":\"left\"},\"possible_crossings\":[],\"halted_groups\":[[[\"right\",\"place\",\"red\"]]],\"rule\":\"Initial side is a hint only. Reassign all dependent steps coherently. Optional JSON swap_arms:true flips all arm tags after edits; offsets unchanged.\"},\"runs\":[[\"ran\",\"halt\",\"unseen\"],[\"ran\",\"supported\",\"ran\",\"supported\",\"ran\"]],\"guard\":\"Keep supported segments unless causally implicated. ran=effect unknown. Do not repeat a halted prefix; upstream edits allowed.\",\"avoid\":[\"place right red center\"],\"workspace\":{\"possible_interference\":[{\"producer\":3,\"consumer\":4,\"arm\":\"right\",\"reference\":\"red\",\"last_motion\":\"vertical only\"}],\"confidence\":\"uncertain; no collision measurement\"}},\"remaining\":1}",
+      "images": [
+        {
+          "source": "P3_2/action_004_before_cam_head.png",
+          "rgb": "rgb/06b5e132c33308b49e83483fdad9bba2e025f743c22d30f47256d6aef2f8c15b.png"
+        },
+        {
+          "source": "P3_2/action_004_after_cam_head.png",
+          "rgb": "rgb/a3a4c010407783d8d71f3aae64fa76c92138aa32917a8ed5d5047c083177e974.png"
+        }
+      ],
+      "response": "{\"program\":[0,1,2,\"retreat_relative right red distance=0.14 z=0.1\",\"place_relative left green red clearance=0.1\"],\"reason\":\"Keep the supported red placement. Clear the right gripper laterally before placing and releasing green on red with a clearance-controlled approach.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('grasp left green & grasp right red'))\n    self.move(self.skill('lift left & lift right'))\n    self.move(self.skill('place_relative right red center clearance=0.1'))\n    self.move(self.skill('retreat_relative right red distance=0.14 z=0.1'))\n    self.move(self.skill('place_relative left green red clearance=0.1'))\n",
+      "outcome": {
+        "task_success": true,
+        "failure_category": "success",
+        "plan_failure_index": null
+      },
+      "reset_sha256": {
+        "cam_head": "0c241e5b3da840a9b9254220709da8ffe3a90d64814a530a313469d16ea44715",
+        "cam_left_wrist": "a0c7ebd5239b7fb3602853609ae3ebc5b2536d0377963ba03608364b62574254",
+        "cam_right_wrist": "07b593184462aabb3d48b2b26b80f83db4f9acca61551e511c7b083c0d2effc9"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('grasp left green & grasp right red'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592072.913845,
+          "finished_at_unix": 1797592073.8176064,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('lift left & lift right'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592073.8176444,
+          "finished_at_unix": 1797592074.515819,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 2,
+          "action": "self.move(self.skill('place_relative right red center clearance=0.1'))",
+          "before": {
+            "cam_head": "action_002_before_cam_head.png",
+            "cam_left_wrist": "action_002_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_002_after_cam_head.png",
+            "cam_left_wrist": "action_002_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_002_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592074.515836,
+          "finished_at_unix": 1797592075.2287488,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 3,
+          "action": "self.move(self.skill('retreat_relative right red distance=0.14 z=0.1'))",
+          "before": {
+            "cam_head": "action_003_before_cam_head.png",
+            "cam_left_wrist": "action_003_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_003_after_cam_head.png",
+            "cam_left_wrist": "action_003_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_003_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592075.2287767,
+          "finished_at_unix": 1797592075.95138,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 4,
+          "action": "self.move(self.skill('place_relative left green red clearance=0.1'))",
+          "before": {
+            "cam_head": "action_004_before_cam_head.png",
+            "cam_left_wrist": "action_004_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_004_after_cam_head.png",
+            "cam_left_wrist": "action_004_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_004_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797592075.9513943,
+          "finished_at_unix": 1797592076.81082,
+          "move_returned": true,
+          "plan_success": true
+        }
+      ],
+      "feedback": {
+        "success": false,
+        "exception": null,
+        "statement": null,
+        "moves": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            true
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            4,
+            true
+          ]
+        ],
+        "expected": "holding named object -> at target and release",
+        "alarm": false,
+        "head_RGB_before_after_step": 4,
+        "visual_contract": [
+          {
+            "step": 4,
+            "arm": "left",
+            "object": "green",
+            "expected": "object reaches support and remains after opening",
+            "observed": [
+              "unknown: occlusion or ambiguous color"
+            ],
+            "confidence": "low",
+            "flag": false
+          }
+        ],
+        "caution": "Unknown visibility/coupling gives no side or contact diagnosis. Inspect RGB.",
+        "prior": [
+          "failed",
+          "failed"
+        ],
+        "issues": [],
+        "risks": [],
+        "links": [
+          [
+            0,
+            1,
+            "order:left"
+          ],
+          [
+            0,
+            1,
+            "held:green"
+          ],
+          [
+            0,
+            1,
+            "order:right"
+          ],
+          [
+            0,
+            1,
+            "held:red"
+          ],
+          [
+            1,
+            2,
+            "order:right"
+          ],
+          [
+            0,
+            2,
+            "held:red"
+          ],
+          [
+            2,
+            3,
+            "order:right"
+          ],
+          [
+            1,
+            4,
+            "order:left"
+          ],
+          [
+            0,
+            4,
+            "held:green"
+          ],
+          [
+            2,
+            4,
+            "support:red"
+          ]
+        ],
+        "arms": {
+          "initial_image_side": {
+            "red": "right",
+            "green": "left"
+          },
+          "possible_crossings": [],
+          "halted_groups": [
+            [
+              [
+                "right",
+                "place",
+                "red"
+              ]
+            ]
+          ],
+          "rule": "Initial side is a hint only. Reassign all dependent steps coherently. Optional JSON swap_arms:true flips all arm tags after edits; offsets unchanged."
+        },
+        "runs": [
+          [
+            "ran",
+            "halt",
+            "unseen"
+          ],
+          [
+            "ran",
+            "supported",
+            "ran",
+            "supported",
+            "ran"
+          ]
+        ],
+        "guard": "Keep supported segments unless causally implicated. ran=effect unknown. Do not repeat a halted prefix; upstream edits allowed.",
+        "avoid": [
+          "place right red center"
+        ],
+        "workspace": {
+          "possible_interference": [
+            {
+              "producer": 3,
+              "consumer": 4,
+              "arm": "right",
+              "reference": "red",
+              "last_motion": "vertical only"
+            }
+          ],
+          "confidence": "uncertain; no collision measurement"
+        }
+      },
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach",
+              "right.approach"
+            ],
+            [
+              "left.insert",
+              "right.insert"
+            ],
+            [
+              "left.close",
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.lift",
+              "right.lift"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 2,
+          "completed": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.reach_target"
+            ],
+            [
+              "right.release"
+            ]
+          ],
+          "release_returned": true
+        },
+        {
+          "step": 3,
+          "completed": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.retreat"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 4,
+          "completed": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "left.approach"
+            ],
+            [
+              "left.reach_target"
+            ],
+            [
+              "left.release"
+            ]
+          ],
+          "release_returned": true
+        }
+      ],
+      "ledger": [
+        {
+          "steps": [
+            "grasp left green & grasp right red",
+            "place right red center",
+            "place left green red"
+          ],
+          "states": [
+            "ran",
+            "halt",
+            "unseen"
+          ],
+          "stop": 1
+        },
+        {
+          "steps": [
+            "grasp left green & grasp right red",
+            "lift left & lift right",
+            "place_relative right red center clearance=0.1",
+            "retreat right",
+            "place left green red"
+          ],
+          "states": [
+            "ran",
+            "supported",
+            "ran",
+            "supported",
+            "ran"
+          ],
+          "stop": null
+        }
+      ],
+      "diff": "--- \n+++ \n@@ -2,5 +2,5 @@\n     self.move(self.skill('grasp left green & grasp right red'))\n     self.move(self.skill('lift left & lift right'))\n     self.move(self.skill('place_relative right red center clearance=0.1'))\n-    self.move(self.skill('retreat right'))\n-    self.move(self.skill('place left green red'))\n+    self.move(self.skill('retreat_relative right red distance=0.14 z=0.1'))\n+    self.move(self.skill('place_relative left green red clearance=0.1'))\n"
+    }
+  }
+}

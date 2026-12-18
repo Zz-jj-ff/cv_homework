@@ -1,106 +1,119 @@
-# RoboTwin 视觉反馈与参数化技能修复
+# RoboTwin · 视觉反馈驱动的机器人代码自修复
 
-**当前状态**　[研究方法、历史负结果与开发证据](docs/研究与证据.md) 已整理。正式 80 场景尚未运行。
+机器人在一次执行结束后，能否从图像和日志判断哪里出了问题，再把诊断变成有效的程序修改？
 
-主实验比较四种修复方法。固定首轮程序和仿真初态后，交叉比较直接编辑与候选搜索、有无执行后图像。每个场景最多执行三次，使用 RoboTwin 原生判定。
+在 RoboTwin 2.0 的四项任务、80 个独立场景中，首稿完成了 48 个。**P3 在最多两次修复中又完成了 22 个，最终成功 70/80（87.5%）。** 去除修复阶段的视觉反馈后为 60/80。两组差异全部来自堆叠任务。
 
-[实验设计与参数](cv_homework/PARAMETERIZED.md) · [冻结协议](cv_homework/param/frozen.json) · [执行入口](cv_homework/param/run.py) · [评测引擎](cv_homework/eval80/engine.py)
+[项目报告](REPORT.md) · [作业核对表](docs/assignment-check.md) · [贡献说明](CONTRIBUTIONS.md) · [统计表](evidence/final7/report.md) · [逐场景结果](evidence/final7/instances.csv) · [执行与补丁](evidence/final7/patches.csv) · [算法入口](cv_homework/final7/repair.py) · [复现实验](#复现实验)
 
-| 任务 | 冻结的评测种子 |
-|---|---|
-| stack_blocks_two | 81001–81020 |
-| pick_dual_bottles | 81021–81040 |
-| handover_block | 81041–81060 |
-| click_bell | 81061–81080 |
+## 一条撤离指令如何改变堆叠结果
 
-## 1. 准备源码
+场景 89009 中，右手把红块放到中心，左手随后要把绿块放到红块上。第一次修复让右手抬高，但任务仍失败。系统提示两只手先后使用同一支撑物，右手只做了竖直运动。第二次修复保留抓取和放置，仅把右手撤离改为相对红块向侧方让开并抬高。
 
-在本仓库根目录运行。脚本将 [RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin/tree/ea8b21121ebb3cd201ff5b3fe361944ac94eda3f) 检出到新目录，应用 [仿真补丁](repro/robotwin.patch)，从本仓库 HEAD 导出课程文件，核对 53 个冻结文件的 SHA-256。目标路径必须尚不存在。已有本地 RoboTwin Git 仓库时，可把其路径作为第二个参数，避免网络克隆。
+| 首稿 · 失败 | 第一次修复 · 失败 | 第二次修复 · 成功 |
+|---|---|---|
+| ![首稿末帧](evidence/final7/frames/89009_initial.png) | ![竖直撤离末帧](evidence/final7/frames/89009_P3_2.png) | ![相对撤离末帧](evidence/final7/frames/89009_P3_3.png) |
+
+```diff
+  grasp left green & grasp right red
+  place right red center
+- retreat right z=0.12
++ retreat_relative right red distance=0.18 z=0.12
+  place_relative left green red clearance=0.1
+```
+
+这里展示的是模型编辑的技能指令。执行器将每一行编译为一条受限的 Python 动作调用。空间干扰是根据指令与画面提出的假设，不能由末帧确定是否发生碰撞。[相同首稿的失败案例 89007](docs/cases.md) 说明横向撤离也可能无效。
+
+## 自修复流程
+
+1. **共用首稿**。模型读取任务、技能文档和初始头部、左腕 RGB。每个场景只生成和执行一次首稿，七组共享结果。
+2. **定位失败**。[执行器](cv_homework/p3/runtime.py) 记录动作内部阶段。整轮失败后，[视觉检查](cv_homework/p3/evidence.py) 结合动作前后帧、物体颜色、相对运动与腕部光流，选出复盘位置。证据不足时保留未知状态。
+3. **寻找可修改的上游动作**。[依赖图](cv_homework/aware/dependencies.py) 追踪持有、释放和支撑关系，同时检查另一只手是否可能占据操作区。异常出现的位置与需要修改的位置可以不同。
+4. **编辑和重试**。模型直接改技能、参数或顺序。[参数转换](cv_homework/p3/semantic.py)、[AST 与依赖校验](cv_homework/aware/repair.py) 通过后，执行器在相同种子下重建场景，核对三个视角初始图哈希，并执行新程序。成功即停。无候选仿真搜索。
+
+底层技能使用 RoboTwin 提供的对象绑定及规划接口。模型不接收仿真器内部位姿、关节、接触或成功判定实现。修复阶段模型最多接收两张头部图，腕部信息可通过视觉特征参与判断。
+
+## 正式结果
+
+固定模型别名 `gpt-6.1-sol`，每项任务 20 个场景。B1 只计共享首稿，其余方法最多执行三轮。恢复率的分母为首轮未完成的 32 个场景。
+
+| 方法 | 堆叠 | 双瓶 | 交接 | 按铃 | 成功率 | 恢复率 |
+|---|---:|---:|---:|---:|---:|---:|
+| B1 · 首稿 | 0 | 20 | 8 | 20 | 48/80 · 60.00% | — |
+| B2 · 日志反馈 | 1 | 20 | 20 | 20 | 61/80 · 76.25% | 13/32 |
+| B3 · 日志与末动作图像 | 3 | 20 | 19 | 20 | 62/80 · 77.50% | 14/32 |
+| Resample · 无反馈重采样 | 0 | 20 | 9 | 20 | 49/80 · 61.25% | 1/32 |
+| P2 · 上一版完整方法 | 3 | 20 | 20 | 20 | 63/80 · 78.75% | 15/32 |
+| P3Blind · 修复阶段无视觉 | 0 | 20 | 20 | 20 | 60/80 · 75.00% | 12/32 |
+| **P3 · 完整方法** | **10** | **20** | **20** | **20** | **70/80 · 87.50%** | **22/32** |
+
+**视觉消融**。P3 对 P3Blind 为 10 胜、0 负、70 平。成功率差为 +12.5 个百分点，分层 bootstrap 95% 区间为 +7.5 至 +17.5 个百分点。双侧精确 McNemar 检验经同一范围六组比较 Holm 校正后 p = 0.0078125。P3 对 P2 的校正后 p = 0.0654。[全部配对结果](evidence/final7/pairs.csv)
+
+**适用范围**。双瓶和按铃全部首轮成功，无法评估这两项的修复收益。两种 P3 在交接上均为 20/20。实验支持修复阶段整套视觉反馈在本批场景中的作用，不能单独归因于光流、某个相机或某条依赖规则。各组共享初始 RGB。Sol 未固定采样种子，重复请求可能获得不同程序。
+
+## 不用 GPU 核对结果
+
+在本仓库根目录运行，仅需 Python 标准库。
+
+```bash
+python3 repro/check_results.py
+python3 repro/check_records.py
+```
+
+[逐次模型输入输出](evidence/final7/records/)包含全部 403 次请求的提示与回复、592 个图片引用和 1,744 条动作记录。脚本从 [403 次去重提交](evidence/final7/attempts.csv) 复核 560 个方法与场景组合、恢复率、30 个配对检验及汇总成本。[vision.csv](evidence/final7/vision.csv) 只比较**第一次修复**，最终成败请看 [instances.csv](evidence/final7/instances.csv)。原始实验共返回 403 次请求，计 575,041 个 token。分组计费统计含共享首稿，不能直接相加。
+
+## 复现实验
+
+本仓库提供 RoboTwin 的增量代码、补丁和精选实验记录。新跑实验另需仿真资产和获准使用的模型服务。核对已有结果不需要原始运行目录。
+
+**1. 准备源码。** 从本仓库根目录执行。脚本使用已提交的 HEAD 导出代码，检出固定的 [RoboTwin 提交](https://github.com/RoboTwin-Platform/RoboTwin/tree/ea8b21121ebb3cd201ff5b3fe361944ac94eda3f)，应用 [环境补丁](repro/robotwin.patch)，校验五套源码清单。目标目录须为新目录，可用第二个参数指定已有 RoboTwin Git 仓库作为克隆源。
 
 ```bash
 bash repro/setup.sh ../RoboTwin-cv
-cd ../RoboTwin-cv
 ```
 
-以下命令均在新生成的 RoboTwin-cv 根目录运行。发布包仅包含三条精选仿真回放与开发摘要，不含完整资产、模型、环境、录像或原始输出目录。请按该版本 RoboTwin 的安装说明配置独立环境和资产，参考 scripts/requirements.txt、scripts/_install.sh 和 scripts/_download_assets.sh。可复用已经配置的兼容环境及资产。保留 dagger_takeover/local_qwen3_vl_server.py 是因为旧版配置会校验其哈希，本实验无需启动该服务。
-
-开发机记录为 Python 3.10.20、PyTorch 2.4.1+cu118、torchvision 0.19.1+cu118、SAPIEN 3.0.0b1、MPLib 0.2.1、NumPy 1.26.4、OpenCV 4.10.0.84、SciPy 1.15.3、Pillow 11.3.0、OpenAI Python 3.5.0。上游 requirements 中的 SciPy 版本有差异。冻结脚本保留原路径默认值，请显式指定当前解释器。
-
-[核心依赖参考版本](repro/constraints.txt) 记录开发机实测版本，未锁定全部传递依赖。仿真资产来自 TianxingChen/RoboTwin2.0 数据集，现有资产缺少可追溯的 revision。请记录实际下载版本。Qwen 权重来自 ggml-org/Qwen4-35B-A3B-GGUF，revision 为 `3491e7cd686ae33d406931faf76db98fc6cb9c06`。[校验表](repro/qwen.sha256) 采用 Hugging Face 缓存 LFS 对象名，在权重目录运行 `sha256sum -c /绝对路径/repro/qwen.sha256`。
-
-## 2. 无模型检查
-
-在**发布仓库根目录**激活已配置的环境，可一键检查新建目录。脚本报告版本偏差与工具可见性，执行下列单测、计划检查和三例四组无卡回放。不会验证 GPU 驱动实际可用性。
+按照该提交的安装说明准备依赖与资产，参考 [开发环境版本](repro/constraints.txt) 和 [环境说明](LEGACY.md)。资产的原始修订号未记录。激活环境后，在发布仓库运行离线测试，无需付费请求。
 
 ```bash
 bash repro/smoke_test.sh ../RoboTwin-cv
 ```
 
-后续命令切回 **RoboTwin-cv 根目录**。
-
-激活 RoboTwin 环境后执行。plan 校验冻结配置并列出任务，单测使用模拟响应。
+**离线复核存档程序。** 从发布仓库执行。前两条 Python 命令从逐次提交重算统计表和区间，再将全部存档回复重新编译并对比。后两条使用 GPU 和已安装的仿真资产重放成功与失败案例。均不请求模型。替换为可用 GPU 编号。
 
 ```bash
+release="$PWD"
+(
+  cd ../RoboTwin-cv
+  python -B "$release/repro/rebuild_metrics.py"
+  python -B "$release/repro/rebuild_programs.py"
+  CUDA_VISIBLE_DEVICES=0 python -B "$release/repro/replay_scene.py"
+  CUDA_VISIBLE_DEVICES=0 python -B "$release/repro/replay_scene.py" --case stack_blocks_two_89007
+)
+```
+
+**2. 配置模型。** 把 [配置模板](repro/api.env.example) 复制到仓库外的 `~/.config/cv-homework/api.env`，填写获准使用的 HTTPS 服务和密钥，权限设为 600。也可用 `CV_API_ENV` 指向其他可信的 shell 配置文件。切换到生成的 RoboTwin 目录。
+
+```bash
+cd ../RoboTwin-cv
 export ROBOTWIN_PYTHON="$(command -v python)"
-./cv_homework/run_param.sh plan
-./cv_homework/run_eval80.sh plan
-python -B -m cv_homework.v10_dev status
-python -B -m unittest cv_homework.param.test_skills cv_homework.param.test_legacy \
-  cv_homework.eval80.test_batch cv_homework.test_v9 cv_homework.test_v10 cv_homework.test_course8
+export SIM_GPU=0
+./cv_homework/run_final7.sh check
+./cv_homework/run_final7.sh plan
 ```
 
-## 3. 本地多模态服务
-
-评测需要同机的 llama-server，支持图片和 GBNF。使用已准备好的 Qwen4-35B-A3B Q4_K_M GGUF 及对应视觉投影文件。参考环境的 llama.cpp 提交为 aa16847d7c49c1094d076dc8e1cdd2413b485a98。可复用符合配置的服务。新启动时，先将 QWEN4_MODEL、QWEN4_MMPROJ 设置为本地文件路径，QWEN4_GPUS 设置为已分配的两张模型卡编号。模型卡与仿真卡分开。
+**3. 启动评测。** 以下命令会发送提示与选定图像，可能产生费用。请先确认服务、配额和可用仿真卡。完整批次最多 1,040 次请求。首次尝试可把 `--dev` 放在 `run` 之前，并追加 `--task stack_blocks_two --scenes 1` 使用独立开发场景。
 
 ```bash
-CUDA_VISIBLE_DEVICES="${QWEN4_GPUS:?set GPU indices}" llama-server \
-  -m "${QWEN4_MODEL:?set GGUF path}" --mmproj "${QWEN4_MMPROJ:?set projector path}" \
-  --alias qwen4-35b-a3b-q4km --jinja --ctx-size 131072 --parallel 1 \
-  --n-gpu-layers 999 --split-mode layer --tensor-split 1,1 \
-  --host 127.0.0.1 --port 8001
+./cv_homework/run_final7.sh run --interval 30
+./cv_homework/run_final7.sh status
+./cv_homework/run_final7.sh report
 ```
 
-## 4. 执行与复核
+结果在 `cv_homework/outputs/final7_sol_test80/`，包括可浏览的逐动作轨迹。中断后重跑原命令可续跑。正式记录包含串行、双进程并行和串行续跑三个阶段。并行调度器曾在场景未完成时退出，推荐使用上述串行入口。耗时包含共享服务器资源竞争。[实验边界与调度说明](cv_homework/FINAL7.md)
 
-在评测终端激活同一环境。将 SIM_GPU 设置为已分配的独立仿真卡编号。check 仅检查本机服务。用 --dev 运行独立开发场景，正式评测支持中断后重跑同一命令。
+## 代码与证据索引
 
-```bash
-export ROBOTWIN_PYTHON="$(command -v python)"
-export SIM_GPU="${SIM_GPU:?set simulation GPU index}"
-./cv_homework/run_param.sh check
-./cv_homework/run_param.sh --dev run
-```
-
-### 正式评测（单独启动）
-
-四任务各 20 个场景，共 320 组次，最多 720 次模型请求。仅在确认资源和课程模型额度后运行。沿用上一节环境变量。
-
-```bash
-./cv_homework/run_param.sh run --interval 30
-./cv_homework/run_param.sh status
-./cv_homework/run_param.sh report
-python -B -m cv_homework.param_breakdown
-```
-
-开发输出在 cv_homework/outputs/param_dev，正式输出在 cv_homework/outputs/param_test80。历史 V9、V10 和七方法 eval80 的入口分别为 run_v9.sh、v10_dev.py 和 run_eval80.sh。离线审计脚本依赖相应的开发实验输出，需先生成记录。模型、图像和仿真运行条件可能影响数值结果。
-
-上游代码许可见 [RoboTwin-LICENSE](repro/RoboTwin-LICENSE)。
-
-## 5. 可选的无卡 Sol 回放
-
-在生成的 RoboTwin-cv 中运行。内置 V9 开发集交接首败 601–603 的动作、精简日志和三视角仿真帧。预检只组装反馈，不读取密钥或调用服务。
-
-```bash
-unset CV_API_ENV
-./cv_homework/run_sol_replay.sh --dry-run --seeds 601 602 603 --methods V9-no-vision V9 Direct-no-vision Direct
-```
-
-实际请求会将提示和所选帧发送给指定外部服务，可能收费。将发布仓库的 [配置模板](repro/api.env.example) 复制到仓库外的 ~/.config/cv-homework/api.env，填写获准的 HTTPS 接口和密钥，设置权限 600。仅加载自己信任的 shell 文件。以下命令最多请求一次。
-
-```bash
-export CV_API_ENV="$HOME/.config/cv-homework/api.env"
-./cv_homework/run_sol_replay.sh --seeds 601 --methods Direct
-```
-
-结果位于 cv_homework/outputs/param_sol_replay。每例每方法仅生成一次修复并进行静态验证，不执行新仿真。Sol 使用 JSON 模式，没有本地 GBNF 和采样 seed，不计入正式 Qwen 对照。
+- [正式评测](cv_homework/final7/) · [原始运行协议](evidence/final7/protocol.json) · [统计与发布说明](evidence/README.md)
+- [物体中心技能](cv_homework/OBJECT_SKILLS.md) → [P2 执行感知](cv_homework/AWARE.md) → [P3 物理语义](cv_homework/P3.md)
+- [从搜索到直接编辑的开发记录](docs/研究与证据.md) · [早期四组实验和本地 Qwen 配置](LEGACY.md)
+- [RoboTwin 上游许可证](repro/RoboTwin-LICENSE)。历史清单校验依赖 `dagger_takeover/local_qwen3_vl_server.py`，正式评测不需要启动它。

@@ -1,0 +1,9 @@
+{
+  "steps": [
+    "grasp left green & grasp right red",
+    "lift left & lift right",
+    "place right red center",
+    "place left green red"
+  ],
+  "folder": "initial"
+}

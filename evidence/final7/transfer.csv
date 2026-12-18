@@ -1,0 +1,7 @@
+method,baseline,n,prior_success,lost,gained,regression
+P3,B1,60,48,0,12,0.0
+P3,B2,60,60,0,0,0.0
+P3,B3,60,59,0,1,0.0
+P3,Resample,60,49,0,11,0.0
+P3,P2,60,60,0,0,0.0
+P3,P3Blind,60,60,0,0,0.0

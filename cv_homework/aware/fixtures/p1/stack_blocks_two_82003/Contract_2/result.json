@@ -1,0 +1,11 @@
+{
+  "steps": [
+    "grasp left green & grasp right red",
+    "lift left & lift right",
+    "transport_relative right red center clearance=0.1",
+    "open_gripper right",
+    "retreat right z=0.12",
+    "place_relative left green red clearance=0.1"
+  ],
+  "folder": "Contract_2"
+}

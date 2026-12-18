@@ -62,3 +62,20 @@
 !cv_homework/replay_data/*/*.png
 !cv_homework/replay_data/*/steps.json
 !cv_homework/replay_data/*/execution.json
+
+# Published freeze manifests, numerical evidence and selected RoboTwin frames.
+!cv_homework/object_skill/frozen.json
+!cv_homework/aware/frozen.json
+!cv_homework/p3/frozen.json
+!cv_homework/final7/frozen.json
+!evidence/final7/*.csv
+!evidence/final7/*.json
+!evidence/final7/frames/*.png
+!evidence/history/*/*.csv
+!evidence/manifests/*.json
+**/.object_tmp/
+!evidence/final7/records/*.json
+!evidence/final7/records/rgb/*.png
+
+!cv_homework/aware/fixtures/p1/**/*.json
+!cv_homework/aware/fixtures/p1/**/*.png

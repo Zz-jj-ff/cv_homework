@@ -1,0 +1,119 @@
+{
+  "reset_sha256": {
+    "cam_head": "e3227d2a650ccd677e30150bef8f64e683bb7cac2c40fd5e2ecd9c7ef7407bf7",
+    "cam_left_wrist": "ab97ad51f3c73e76f0bf2faea4be6c4a005df594ef744ec09c39df693e754003",
+    "cam_right_wrist": "7620b794756b648640ab61ea7136a51f304be995bcfdb0be410d448d372f37b8"
+  },
+  "trials": {
+    "initial": {
+      "scope": {
+        "method": "initial",
+        "shared_initial": true,
+        "extended": true,
+        "visual": false,
+        "images": 2,
+        "chars": 1974,
+        "prompt_hash": "e356f6b8a1c05f97dc9781d1cc9d9e70014feefc250f4738e8f8b1ea0dfb71d3"
+      },
+      "user": "Goal: Press the bell once. OBJ bell. TARGET . Use one arm for bell approach and press. ARM left/right/both. Parallel: one left and one right command separated by & in either order. 1..9 steps. Use fewest necessary steps. Grasp includes approach and closing. Place includes release. Retreat requires a free hand. Write key=number after positional arguments. Use default values by omitting fields. No brackets or ranges in commands. Nonzero motion. World xyz meters, positive z up. align/move_relative/retreat xyz are displacements. pre and grasp depth are approach-axis standoffs (depth<pre); press depth down. transport/place xyz are target offsets. pos normalized, yaw rad, cycles integer. Image motion is not metric. Numeric edits are hypotheses.\napproach ARM OBJ pre 0.035..0.16 default 0.1: free hand -> above object; bell fingers close\nalign ARM x -0.04..0.04 default 0 y -0.04..0.04 default 0 z -0.04..0.04 default 0: after approach -> correct alignment\nmove_relative ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0: translate tool\nmove_to ARM x -0.45..0.45 required y -0.35..0.35 required z 0.76..1.22 required: absolute tool position; preserve orientation\nretreat ARM x -0.18..0.18 default 0 y -0.18..0.18 default 0 z -0.18..0.18 default 0.1: free hand -> clear space\nrotate ARM yaw -0.79..0.79 required: turn about world Z at fixed tool position\nopen_gripper ARM pos 0.7..1 default 1: release, preserve support\nclose_gripper ARM pos 0..0.3 default 0: tighten; no acquisition\npress ARM depth 0.01..0.075 default 0.045: after bell approach -> descend\nwait cycles 1..4 default 1: hold both grippers for native delay cycles\nretreat_relative ARM OBJ: free hand moves away in XY distance=.08 (.02.. .18 m) and up z=.05 (0.. .15 m). Image-plane sides (uncertain, not reachability): {\"bell\":\"right\"}\nInitial head and left wrist RGB. Circle hint right. Return JSON only {\"steps\":[\"skill ARM ...\", \"...\"],\"reason\":\"brief\"} with a complete program.",
+      "images": [
+        {
+          "source": "observation/initial_cam_head.png",
+          "rgb": "rgb/e3227d2a650ccd677e30150bef8f64e683bb7cac2c40fd5e2ecd9c7ef7407bf7.png"
+        },
+        {
+          "source": "observation/initial_cam_left_wrist.png",
+          "rgb": "rgb/ab97ad51f3c73e76f0bf2faea4be6c4a005df594ef744ec09c39df693e754003.png"
+        }
+      ],
+      "response": "{\"steps\":[\"approach right bell\",\"press right\"],\"reason\":\"Approach the bell with the right arm, then press once.\"}",
+      "policy": "def play_once(self):\n    self.move(self.skill('approach right bell'))\n    self.move(self.skill('press right'))\n",
+      "outcome": {
+        "task_success": true,
+        "failure_category": "success",
+        "plan_failure_index": null
+      },
+      "reset_sha256": {
+        "cam_head": "e3227d2a650ccd677e30150bef8f64e683bb7cac2c40fd5e2ecd9c7ef7407bf7",
+        "cam_left_wrist": "ab97ad51f3c73e76f0bf2faea4be6c4a005df594ef744ec09c39df693e754003",
+        "cam_right_wrist": "7620b794756b648640ab61ea7136a51f304be995bcfdb0be410d448d372f37b8"
+      },
+      "events": [
+        {
+          "index": 0,
+          "action": "self.move(self.skill('approach right bell'))",
+          "before": {
+            "cam_head": "action_000_before_cam_head.png",
+            "cam_left_wrist": "action_000_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_000_after_cam_head.png",
+            "cam_left_wrist": "action_000_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_000_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797600408.8574133,
+          "finished_at_unix": 1797600409.6663475,
+          "move_returned": true,
+          "plan_success": true
+        },
+        {
+          "index": 1,
+          "action": "self.move(self.skill('press right'))",
+          "before": {
+            "cam_head": "action_001_before_cam_head.png",
+            "cam_left_wrist": "action_001_before_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_before_cam_right_wrist.png"
+          },
+          "after": {
+            "cam_head": "action_001_after_cam_head.png",
+            "cam_left_wrist": "action_001_after_cam_left_wrist.png",
+            "cam_right_wrist": "action_001_after_cam_right_wrist.png"
+          },
+          "started_at_unix": 1797600409.6663697,
+          "finished_at_unix": 1797600410.252255,
+          "move_returned": true,
+          "plan_success": true
+        }
+      ],
+      "stages": [
+        {
+          "step": 0,
+          "completed": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.close"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.approach"
+            ],
+            [
+              "right.close"
+            ]
+          ],
+          "release_returned": false
+        },
+        {
+          "step": 1,
+          "completed": [
+            [
+              "right.press"
+            ]
+          ],
+          "status": "returned",
+          "planned": [
+            [
+              "right.press"
+            ]
+          ],
+          "release_returned": false
+        }
+      ]
+    }
+  }
+}

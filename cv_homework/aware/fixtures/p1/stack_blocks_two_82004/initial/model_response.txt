@@ -1,0 +1,1 @@
+{"steps":["grasp right red","lift right","place right red center","retreat right & grasp left green","lift left","place left green red"],"reason":"Center and release the red support first, then clear the right hand and stack and release green without moving the support."}

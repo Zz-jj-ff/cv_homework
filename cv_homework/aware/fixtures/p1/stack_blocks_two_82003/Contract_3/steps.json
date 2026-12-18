@@ -1,0 +1,7 @@
+[
+  "grasp left green & grasp right red",
+  "lift left & lift right",
+  "place right red center",
+  "retreat right x=0.12 z=0.12",
+  "place_relative left green red x=0.025 clearance=0.1"
+]

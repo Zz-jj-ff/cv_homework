@@ -1,0 +1,8 @@
+method,edits,with_object_skill,numeric_only,numeric_success,numeric_success_rate
+B1,0,0,0,0,
+B2,51,16,1,0,0.0
+B3,52,20,1,0,0.0
+Resample,55,1,0,0,
+P2,51,29,3,0,0.0
+P3Blind,51,22,4,0,0.0
+P3,50,26,1,0,0.0
