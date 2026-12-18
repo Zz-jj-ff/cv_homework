@@ -22,7 +22,7 @@ bash repro/setup.sh ../RoboTwin-cv
 cd ../RoboTwin-cv
 ```
 
-以下命令均在新生成的 RoboTwin-cv 根目录运行。发布包仅包含三条精选仿真回放与开发摘要，不含完整资产、模型、环境、录像或原始输出目录。请按该版本 RoboTwin 的安装说明配置独立环境和资产，参考 scripts/requirements.txt、scripts/_install.sh 和 scripts/_download_assets.sh。可复用已经配置的兼容环境及资产。保留 dagger_takeover/local_qwen3_vl_server.py 是因为旧版配置会校验其哈希，本实验无需启动该服务。
+以下命令均在新生成的 RoboTwin-cv 根目录运行。发布包仅包含三条精选仿真回放与开发摘要，不含完整资产、模型、环境、录像或原始输出目录。请按该版本 RoboTwin 的安装说明配置独立环境和资产，参考 scripts/requirements.txt、scripts/_install.sh 和 scripts/_download_assets.sh。可复用已经配置的兼容环境及资产。安装时从 repro/legacy/ 恢复 dagger_takeover/local_qwen3_vl_server.py 以校验旧版冻结哈希，本实验无需启动该服务。
 
 开发机记录为 Python 3.10.20、PyTorch 2.4.1+cu118、torchvision 0.19.1+cu118、SAPIEN 3.0.0b1、MPLib 0.2.1、NumPy 1.26.4、OpenCV 4.10.0.84、SciPy 1.15.3、Pillow 11.3.0、OpenAI Python 3.5.0。上游 requirements 中的 SciPy 版本有差异。冻结脚本保留原路径默认值，请显式指定当前解释器。
 

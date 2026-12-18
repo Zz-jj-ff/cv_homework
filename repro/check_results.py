@@ -49,9 +49,10 @@ def main():
         if path != "cv_homework/run_final7.sh":
             require(digest == cfg["sources"][path], path)
         if path.startswith(("cv_homework/", "dagger_takeover/")):
-            require(
-                hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
-            )
+            source = ROOT / path
+            if path == "dagger_takeover/local_qwen3_vl_server.py":
+                source = ROOT / "repro/legacy" / source.name
+            require(hashlib.sha256(source.read_bytes()).hexdigest() == digest, path)
 
     modes = cfg["modes"]
     cases = [(t, str(s)) for t, seeds in cfg["seeds"].items() for s in seeds]

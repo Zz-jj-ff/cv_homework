@@ -116,4 +116,4 @@ export SIM_GPU=0
 - [正式评测](cv_homework/final7/) · [原始运行协议](evidence/final7/protocol.json) · [统计与发布说明](evidence/README.md)
 - [物体中心技能](cv_homework/OBJECT_SKILLS.md) → [P2 执行感知](cv_homework/AWARE.md) → [P3 物理语义](cv_homework/P3.md)
 - [从搜索到直接编辑的开发记录](docs/研究与证据.md) · [早期四组实验和本地 Qwen 配置](LEGACY.md)
-- [RoboTwin 上游许可证](repro/RoboTwin-LICENSE)。历史清单校验依赖 `dagger_takeover/local_qwen3_vl_server.py`，正式评测不需要启动它。
+- [RoboTwin 上游许可证](repro/RoboTwin-LICENSE)。[旧 Qwen3 服务脚本](repro/legacy/local_qwen3_vl_server.py)仅供冻结清单校验。安装脚本会将它放回历史路径，正式评测无需启动它。
