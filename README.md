@@ -6,27 +6,21 @@
 
 [项目报告](REPORT.md) · [作业核对表](docs/assignment-check.md) · [贡献说明](CONTRIBUTIONS.md) · [统计表](evidence/final7/report.md) · [逐场景结果](evidence/final7/instances.csv) · [执行与补丁](evidence/final7/patches.csv) · [算法入口](cv_homework/final7/repair.py) · [复现实验](#复现实验)
 
-## 两次修复后，绿块叠上了红块
+## 定向局部修复 · 第二次修复只改一条撤离指令
 
-| 首稿 · 放置红块时中止 | 第一次修复 · 堆叠失败 | 第二次修复 · 堆叠成功 |
+| 首稿 · 失败 | 第一次修复 · 失败 | 第二次修复 · 成功 |
 |---|---|---|
-| ![两块积木仍分居两侧](evidence/final7/frames/89020_initial.png) | ![双臂靠近放置区](evidence/final7/frames/89020_P3_2.png) | ![画面中央的绿块叠在红块上](evidence/final7/frames/89020_P3_3.png) |
-
-三张图均为 [场景 89020](evidence/final7/records/stack_blocks_two_89020.json) 的头部相机原始末帧。第一次修复增加了双臂抬升和右手竖直撤离。程序执行完毕，堆叠仍未成功。
-
-第二次复盘时，系统提示可能存在遮挡或颜色混淆，无法可靠判断绿块的位置。模型保留前面三个动作，让右手向侧方让开，同时调整左手放置绿块的接近高度。
+| ![首稿](evidence/final7/frames/89004_initial.png) | ![左手竖直撤离](evidence/final7/frames/89004_P3_2.png) | ![左手侧向撤离后堆叠成功](evidence/final7/frames/89004_P3_3.png) |
 
 ```diff
-  grasp left green & grasp right red
-  lift left & lift right
-  place_relative right red center clearance=0.1
-- retreat right
-- place left green red
-+ retreat_relative right red distance=0.14 z=0.1
-+ place_relative left green red clearance=0.1
+  grasp left red & grasp right green
+  place left red center
+- retreat left z=0.12
++ retreat_relative left red distance=0.14
+  place_relative right green red clearance=0.1
 ```
 
-这次修复同时改了两个动作，无法单独归因于其中一个。另见[只改撤离动作的成功与失败对照](docs/cases.md)。
+[场景 89004 完整记录](evidence/final7/records/stack_blocks_two_89004.json) · [成功与失败对照](docs/cases.md)
 
 ## 自修复流程
 
