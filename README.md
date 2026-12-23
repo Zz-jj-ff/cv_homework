@@ -64,7 +64,9 @@ python3 repro/check_records.py
 
 本仓库提供 RoboTwin 的增量代码、补丁和精选实验记录。新跑实验另需仿真资产和获准使用的模型服务。核对已有结果不需要原始运行目录。
 
-**1. 准备源码。** 从本仓库根目录执行。脚本使用已提交的 HEAD 导出代码，检出固定的 [RoboTwin 提交](https://github.com/RoboTwin-Platform/RoboTwin/tree/ea8b21121ebb3cd201ff5b3fe361944ac94eda3f)，应用 [环境补丁](repro/robotwin.patch)，校验五套源码清单。目标目录须为新目录，可用第二个参数指定已有 RoboTwin Git 仓库作为克隆源。
+**1. 准备源码。** 可用 `git clone` 获取本仓库，也可在 GitHub 选择 **Code → Download ZIP** 并完整解压。克隆版从当前提交（`HEAD`）导出 `cv_homework/` 和旧版校验文件。ZIP 版直接复制解压目录中的对应文件，建议使用刚解压、未经修改的副本。
+
+两种方式都需要 Git、Bash 和 Python 3。进入包含 `repro/` 的项目根目录，运行下方命令。脚本会检出固定的 [RoboTwin 提交](https://github.com/RoboTwin-Platform/RoboTwin/tree/ea8b21121ebb3cd201ff5b3fe361944ac94eda3f)，应用 [环境补丁](repro/robotwin.patch)，校验五套源码清单。目标目录须为新目录，可用第二个参数指定已有 RoboTwin Git 仓库作为克隆源。
 
 ```bash
 bash repro/setup.sh ../RoboTwin-cv
